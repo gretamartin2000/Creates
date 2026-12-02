@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>gretalouisacreates</title>
+<meta name="description" content="Kostenlose Schnittmuster, Nähvideos und Antworten auf deine Fragen. Nähen für alle, von Greta.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: warm, nahbar, ruhig. Eine Freundin, die dir das Nähen zeigt.
+IDEA: ein heller, aufgeräumter Nähtisch: viel Luft, wenig Deko.
+PICTURE: ein ruhiges Foto von Greta beim Nähen.
+COLOUR and TYPE: Gretas CI: Braun dominant, Cremegelb #FCFCC4 als Akzent, Taupe als Papier. Bricolage Grotesque + Cormorant Garamond kursiv.
+LAYOUT: Navigation, Hero mit Bogen, Freebies als Raster, Videos, Fragen, Über mich, Footer.
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfaf7,#1d1814);--paper:light-dark(#f3efe9,#26201b);--card:light-dark(#ffffff,#2a231e);
+--ink:light-dark(#2e2119,#f3ece2);--soft:light-dark(#6b5a4d,#c3b4a5);
+--brown:#4a3226;--brown2:#6e4d3a;--yellow:#FCFCC4;--line:light-dark(#e6dfd5,#3d332b);--acc:light-dark(#6e4d3a,#e8d9a8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Bricolage Grotesque",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+h1,h2,h3{line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,3.6vw,40px);font-weight:600;letter-spacing:-.015em}
+h2 .serif{color:var(--acc);font-weight:500}
+h3{font-size:20px;font-weight:600}
+.serif{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:600}
+.lead{font-size:18px;color:var(--soft);max-width:60ch;margin:14px 0 0}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:0;font:600 16px "Bricolage Grotesque",sans-serif;cursor:pointer;text-decoration:none}
+.btn.y{background:var(--paper);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.btn.b{background:var(--brown);color:#fbfaf7}
+.btn.o{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #c9a227;outline-offset:2px}
+
+/* nav */
+header{position:sticky;top:0;z-index:20;background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.logo{font-weight:600;font-size:19px;text-decoration:none;letter-spacing:-.01em}
+.logo span{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:600;font-size:22px}
+.links{display:flex;gap:4px;flex-wrap:wrap;list-style:none;margin:0;padding:0}
+.links a{display:block;padding:10px 12px;border-radius:999px;text-decoration:none;font-size:15px}
+.links a:hover{background:var(--paper)}
+
+/* hero */
+.hero{padding-top:clamp(36px,5vw,72px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(38px,5vw,60px);font-weight:600;letter-spacing:-.02em}
+.hero h1 .serif{color:var(--acc);font-weight:500;font-size:1.1em;display:block}
+.hero p{font-size:18px;color:var(--soft);max-width:46ch;margin:18px 0 26px}
+
+.acts{display:flex;gap:12px;flex-wrap:wrap}
+.photo{aspect-ratio:4/3;border-radius:16px;background:var(--paper);display:grid;place-items:center;color:var(--soft);font-size:14px;text-align:center;padding:20px}
+
+/* freebies */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px;margin-top:34px}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.pc .th{aspect-ratio:4/3;border-radius:10px;background:var(--paper);display:grid;place-items:center}
+.pc .th svg{width:46%;height:auto;opacity:.7}
+.pc p{margin:0;color:var(--soft);font-size:15px;flex:1}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:13px;color:var(--soft)}
+.tag+.tag::before{content:"· ";}
+.pc .btn{align-self:flex-start;min-height:44px;padding:0 18px;font-size:15px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}
+.filters button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:500 15px "Bricolage Grotesque",sans-serif;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.note{font-size:13px;color:var(--soft);margin-top:18px}
+
+/* videos */
+.vid{background:var(--paper)}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px;margin-top:34px}
+.vc{background:var(--card);border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.vc .ph{aspect-ratio:16/9;background:var(--paper);display:grid;place-items:center;position:relative}
+.vc .ph::after{content:"";width:58px;height:58px;border-radius:50%;background:var(--card);box-shadow:0 0 0 1px var(--line);clip-path:circle(50%)}
+.vc .ph::before{content:"";position:absolute;z-index:1;border-left:16px solid var(--brown);border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:5px}
+.vc div.t{padding:14px 18px 18px}
+.vc h3{font-size:18px}.vc p{margin:6px 0 0;font-size:14px;color:var(--soft)}
+
+/* fragen */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:34px;align-items:start}
+form{display:grid;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,28px)}
+label{font-size:14px;font-weight:600;display:grid;gap:6px}
+input,textarea{font:16px "Bricolage Grotesque",sans-serif;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+textarea{min-height:130px;resize:vertical}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px;color:var(--soft)}
+.chk input{width:20px;height:20px;flex:none;margin-top:2px}
+.ok{background:light-dark(#fbf6dc,#3a3322);color:var(--ink);border:1px solid light-dark(#ece3b4,#57492c);border-radius:12px;padding:12px 14px;font-size:15px}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:16px 0;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"+";font-size:22px;line-height:1;color:var(--soft)}
+details[open] summary::after{content:"–"}
+details p{margin:0 0 16px;color:var(--soft)}
+
+/* ueber */
+.about{background:var(--paper)}
+.about .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:center}
+.portrait{aspect-ratio:4/5;border-radius:14px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;color:var(--soft);font-size:14px;text-align:center;padding:20px}
+.about p{color:var(--soft);max-width:58ch}
+
+footer{padding:36px max(5vw,16px);font-size:14px;color:var(--soft)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer ul{display:flex;gap:18px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+
+/* modal */
+.dlg{position:fixed;inset:0;background:rgba(30,20,14,.6);display:none;place-items:center;padding:16px;z-index:50}
+.dlg.open{display:grid}
+.box{background:var(--card);color:var(--ink);border-radius:20px;max-width:460px;width:100%;padding:26px;position:relative}
+.box form{padding:0;border:0;background:none;margin-top:16px}
+.x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:var(--paper);color:var(--ink);font-size:22px;cursor:pointer}
+
+@media(max-width:820px){.hero .wrap,.two,.about .wrap{grid-template-columns:minmax(0,1fr)}.hero .txt{padding-bottom:0}.portrait{max-width:320px}}
+</style>
+</head>
+<body>
+<header>
+<nav aria-label="Hauptnavigation">
+<a class="logo" href="#top">greta<span>louisa</span>creates</a>
+<ul class="links">
+<li><a href="#ueber">Über mich</a></li>
+<li><a href="#schnittmuster">Schnittmuster</a></li>
+<li><a href="#videos">Videos</a></li>
+<li><a href="#fragen">Fragen</a></li>
+</ul>
+</nav>
+</header>
+
+<main id="top">
+<section class="band hero">
+<div class="wrap">
+<div class="txt">
+<h1>Nähen für alle. <span class="serif">Fang einfach an.</span></h1>
+<p>Kostenlose Schnittmuster, Videos Schritt für Schritt und eine Ecke für deine Fragen. Für Anfängerinnen und alle, die Kleidung lieber selbst machen als kaufen.</p>
+<div class="acts">
+<a class="btn b" href="#schnittmuster">Kostenlose Schnittmuster</a>
+<a class="btn y" href="#fragen">Frage stellen</a>
+</div>
+</div>
+<div class="photo">Hier kommt ein Foto von dir an der Nähmaschine hin</div>
+</div>
+</section>
+
+<section class="band about" id="ueber">
+<div class="wrap">
+<div class="portrait">Hier kommt dein Foto hin</div>
+<div>
+<h2>Hi, ich bin <span class="serif">Greta.</span></h2>
+<p>Ich nähe seit einigen Jahren meine eigene Kleidung, weil ich Dinge tragen will, die wirklich passen und eine Geschichte haben. Fast Fashion war mir zu schnell, also habe ich angefangen, selbst zu machen.</p>
+<p>Meine Schnittmuster teile ich kostenlos, weil Nähen für alle zugänglich sein sollte. Neben dem Nähen unterrichte ich Yoga und Krafttraining in Köln.</p>
+<div class="acts" style="margin-top:22px">
+<a class="btn y" href="https://www.instagram.com/gretalouisacreates/">Instagram @gretalouisacreates</a>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="schnittmuster">
+<div class="wrap">
+<h2>Kostenlose <span class="serif">Schnittmuster</span></h2>
+<p class="lead">Alle Schnitte habe ich selbst entwickelt und genäht. Trag dich mit deiner E-Mail ein und du bekommst das Muster mit Anleitung direkt in dein Postfach.</p>
+<div class="filters" role="group" aria-label="Filtern">
+<button type="button" data-f="alle" aria-pressed="true">Alle</button>
+<button type="button" data-f="Taschen" aria-pressed="false">Taschen</button>
+<button type="button" data-f="Kleidung" aria-pressed="false">Kleidung</button>
+<button type="button" data-f="Anfängerin" aria-pressed="false">Für Anfängerinnen</button>
+</div>
+<div class="grid" id="patterns"></div>
+<p class="note">Beschreibungen sind Platzhaltertexte, die wir mit deinen echten Infos und Fotos ersetzen.</p>
+</div>
+</section>
+
+<section class="band vid" id="videos">
+<div class="wrap">
+<h2>Nähen im <span class="serif">Video</span></h2>
+<p class="lead">Für alle ohne Instagram: hier findest du meine Anleitungen und Reels in Ruhe zum Nachschauen.</p>
+<div class="vgrid" id="vids"></div>
+</div>
+</section>
+
+<section class="band" id="fragen">
+<div class="wrap">
+<h2>Du hängst <span class="serif">fest?</span></h2>
+<p class="lead">Frag mich alles zu meinen Schnitten. Ich antworte dir persönlich, und häufige Fragen landen mit Antwort hier auf der Seite, damit alle etwas davon haben.</p>
+<div class="two">
+<form id="qform" novalidate>
+<label>Dein Name<input name="name" autocomplete="name" required></label>
+<label>E-Mail für meine Antwort<input name="email" type="email" autocomplete="email" required></label>
+<label>Zu welchem Schnitt?<input name="schnitt" placeholder="z. B. Moon Tasche"></label>
+<label>Deine Frage<textarea name="frage" required></textarea></label>
+<label class="chk"><input type="checkbox" required> Ich bin einverstanden, dass meine Angaben zur Beantwortung gespeichert werden (siehe Datenschutz).</label>
+<button class="btn b" type="submit">Frage abschicken</button>
+<div id="qok" class="ok" hidden>Danke! Deine Frage ist angekommen. Ich melde mich bei dir.</div>
+</form>
+<div>
+<h3>Häufige Fragen</h3>
+<div id="faq"></div>
+</div>
+</div>
+</div>
+</section>
+
+</main>
+
+<footer>
+<div class="wrap">
+<span>© 2026 gretalouisacreates</span>
+<ul><li><a href="#impressum">Impressum</a></li><li><a href="#datenschutz">Datenschutz</a></li></ul>
+</div>
+</footer>
+
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dt">
+<div class="box">
+<button class="x" type="button" aria-label="Schließen">×</button>
+<h3 id="dt">Schnittmuster</h3>
+<p style="color:var(--soft);margin:8px 0 0;font-size:15px">Trag deine E-Mail ein. Du bekommst eine Bestätigungsmail und danach das Schnittmuster mit Anleitung. Abmelden geht jederzeit.</p>
+<form id="nform" novalidate>
+<label>Vorname<input name="vn" autocomplete="given-name"></label>
+<label>E-Mail<input name="em" type="email" autocomplete="email" required></label>
+<button class="btn b" type="submit">Schnittmuster anfordern</button>
+<div id="nok" class="ok" hidden>Fast geschafft! Schau in dein Postfach und bestätige deine Anmeldung.</div>
+</form>
+</div>
+</div>
+
+<script>
+{
+const P=[
+{n:"Moon Tasche",c:"Taschen",a:true,d:"Halbmond-Tasche mit Rüschenträger. Mein Lieblingsschnitt für den Alltag.",s:"moon"},
+{n:"Tote Bag",c:"Taschen",a:true,d:"Der perfekte erste Schnitt: gerade Nähte, schnelles Erfolgserlebnis.",s:"tote"},
+{n:"Yoga-Bag",c:"Taschen",a:true,d:"Lange Tasche für deine Matte, mit Kordelzug.",s:"yoga"},
+{n:"Kulturbeutel",c:"Taschen",a:true,d:"Kleiner Beutel mit Reißverschluss, ideal zum Üben.",s:"tote"},
+{n:"Baggy Jogginghose",c:"Kleidung",a:false,d:"Bequeme, weite Jogginghose in den Größen S bis L.",s:"pants"},
+{n:"T-Shirt",c:"Kleidung",a:true,d:"Ein Basic-Shirt, das wirklich sitzt.",s:"shirt"},
+{n:"Half Zip Pullover",c:"Kleidung",a:false,d:"Kuscheliger Pulli mit halbem Reißverschluss.",s:"shirt"},
+{n:"Herbstjacke",c:"Kleidung",a:false,d:"Leichte Übergangsjacke für die kühlen Tage.",s:"shirt"}];
+const S={
+moon:'<path d="M5 30 A55 55 0 0 0 115 30 A45 35 0 0 1 5 30Z" fill="none" stroke="currentColor" stroke-width="3"/>',
+tote:'<rect x="15" y="25" width="90" height="70" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><path d="M40 25 C40 0 80 0 80 25" fill="none" stroke="currentColor" stroke-width="3"/>',
+yoga:'<rect x="45" y="5" width="30" height="90" rx="12" fill="none" stroke="currentColor" stroke-width="3"/><path d="M50 18h20" stroke="currentColor" stroke-width="3"/>',
+pants:'<path d="M30 5h60l6 90h-26l-10-60-10 60H24z" fill="none" stroke="currentColor" stroke-width="3"/>',
+shirt:'<path d="M40 8l-28 16 10 18 10-6v58h56V36l10 6 10-18-28-16c-4 10-36 10-40 0z" fill="none" stroke="currentColor" stroke-width="3"/>'};
+const V=[
+{t:"Moon Tasche nähen",d:"Komplette Anleitung von Zuschnitt bis Rüschenträger."},
+{t:"Deine erste Naht",d:"Maschine einfädeln, gerade nähen, verriegeln."},
+{t:"Schnittmuster ausdrucken und kleben",d:"So setzt du die A4 Seiten richtig zusammen."}];
+const F=[
+{q:"Brauche ich eine teure Nähmaschine?",a:"Nein. Für meine Schnitte reicht eine einfache Maschine mit Geradstich und Zickzackstich."},
+{q:"Wie drucke ich die Schnittmuster aus?",a:"Auf A4 in Originalgröße (100 %, nicht „an Seite anpassen“). Das Kontrollquadrat sollte genau 5 × 5 cm messen."},
+{q:"Ist die Nahtzugabe enthalten?",a:"Das steht bei jedem Schnitt in der Anleitung. Im Zweifel: frag mich einfach über das Formular."}];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const grid=document.getElementById('patterns');
+const render=f=>{grid.innerHTML=P.filter(p=>f==='alle'||p.c===f||(f==='Anfängerin'&&p.a)).map((p,i)=>`<article class="pc"><div class="th" style="color:var(--brown2)"><svg viewBox="0 0 120 100" aria-hidden="true">${S[p.s]}</svg></div><h3>${esc(p.n)}</h3><div class="tags"><span class="tag">${esc(p.c)}</span>${p.a?'<span class="tag">Anfängerfreundlich</span>':''}</div><p>${esc(p.d)}</p><button class="btn y" type="button" data-n="${esc(p.n)}">Kostenlos holen</button></article>`).join('')};
+render('alle');
+document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));render(b.dataset.f)}));
+document.getElementById('vids').innerHTML=V.map(v=>`<article class="vc"><div class="ph" aria-hidden="true"></div><div class="t"><h3>${esc(v.t)}</h3><p>${esc(v.d)}</p></div></article>`).join('');
+document.getElementById('faq').innerHTML=F.map(f=>`<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('');
+const dlg=document.getElementById('dlg'),nok=document.getElementById('nok'),nf=document.getElementById('nform');
+let last=null;
+const close=()=>{dlg.classList.remove('open');last&&last.focus()};
+grid.addEventListener('click',e=>{const b=e.target.closest('button[data-n]');if(!b)return;last=b;document.getElementById('dt').textContent=b.dataset.n;nok.hidden=true;nf.reset();dlg.classList.add('open');nf.querySelector('input').focus()});
+dlg.querySelector('.x').addEventListener('click',close);
+dlg.addEventListener('click',e=>{if(e.target===dlg)close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dlg.classList.contains('open'))close()});
+nf.addEventListener('submit',e=>{e.preventDefault();if(!nf.checkValidity()){nf.reportValidity();return}nok.hidden=false});
+const qf=document.getElementById('qform');
+qf.addEventListener('submit',e=>{e.preventDefault();if(!qf.checkValidity()){qf.reportValidity();return}document.getElementById('qok').hidden=false;qf.reset()});
+}
+</script>
+</body>
+</html>
