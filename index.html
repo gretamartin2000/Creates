@@ -5,9 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>gretalouisacreates</title>
 <meta name="description" content="Kostenlose Schnittmuster, Nähvideos und Antworten auf deine Fragen. Nähen für alle, von Greta.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>
 /*
 VOICE: warm, nahbar, ruhig. Eine Freundin, die dir das Nähen zeigt.
@@ -193,9 +191,9 @@ footer ul{display:flex;gap:18px;list-style:none;margin:0;padding:0;flex-wrap:wra
 <label>E-Mail für meine Antwort<input name="email" type="email" autocomplete="email" required></label>
 <label>Zu welchem Schnitt?<input name="schnitt" placeholder="z. B. Moon Tasche"></label>
 <label>Deine Frage<textarea name="frage" required></textarea></label>
-<label class="chk"><input type="checkbox" required> Ich bin einverstanden, dass meine Angaben zur Beantwortung gespeichert werden (siehe Datenschutz).</label>
-<button class="btn b" type="submit">Frage abschicken</button>
-<div id="qok" class="ok" hidden>Danke! Deine Frage ist angekommen. Ich melde mich bei dir.</div>
+<label class="chk"><input type="checkbox" required> Ich bin einverstanden, dass meine Angaben zur Beantwortung verwendet werden (siehe <a href="datenschutz.html">Datenschutz</a>).</label>
+<button class="btn b" type="submit">Frage per E-Mail senden</button>
+<div id="qok" class="ok" hidden>Dein Mailprogramm öffnet sich mit deiner Frage. Einfach abschicken! Falls nichts passiert, schreib direkt an kontakt@gretalouisacreates.com.</div>
 </form>
 <div>
 <h3>Häufige Fragen</h3>
@@ -210,7 +208,7 @@ footer ul{display:flex;gap:18px;list-style:none;margin:0;padding:0;flex-wrap:wra
 <footer>
 <div class="wrap">
 <span>© 2026 gretalouisacreates</span>
-<ul><li><a href="#impressum">Impressum</a></li><li><a href="#datenschutz">Datenschutz</a></li></ul>
+<ul><li><a href="mailto:kontakt@gretalouisacreates.com">kontakt@gretalouisacreates.com</a></li><li><a href="impressum.html">Impressum</a></li><li><a href="datenschutz.html">Datenschutz</a></li></ul>
 </div>
 </footer>
 
@@ -218,13 +216,7 @@ footer ul{display:flex;gap:18px;list-style:none;margin:0;padding:0;flex-wrap:wra
 <div class="box">
 <button class="x" type="button" aria-label="Schließen">×</button>
 <h3 id="dt">Schnittmuster</h3>
-<p style="color:var(--soft);margin:8px 0 0;font-size:15px">Trag deine E-Mail ein. Du bekommst eine Bestätigungsmail und danach das Schnittmuster mit Anleitung. Abmelden geht jederzeit.</p>
-<form id="nform" novalidate>
-<label>Vorname<input name="vn" autocomplete="given-name"></label>
-<label>E-Mail<input name="em" type="email" autocomplete="email" required></label>
-<button class="btn b" type="submit">Schnittmuster anfordern</button>
-<div id="nok" class="ok" hidden>Fast geschafft! Schau in dein Postfach und bestätige deine Anmeldung.</div>
-</form>
+<p style="color:var(--soft);margin:12px 0 0;font-size:16px">Der Download-Bereich startet in Kürze. Bis dahin bekommst du das Schnittmuster so: kommentiere „Muster“ unter dem passenden Beitrag auf <a href="https://www.instagram.com/gretalouisacreates/">Instagram</a> oder schreib mir an <a href="mailto:kontakt@gretalouisacreates.com">kontakt@gretalouisacreates.com</a>.</p>
 </div>
 </div>
 
@@ -260,16 +252,15 @@ render('alle');
 document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));render(b.dataset.f)}));
 document.getElementById('vids').innerHTML=V.map(v=>`<article class="vc"><div class="ph" aria-hidden="true"></div><div class="t"><h3>${esc(v.t)}</h3><p>${esc(v.d)}</p></div></article>`).join('');
 document.getElementById('faq').innerHTML=F.map(f=>`<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('');
-const dlg=document.getElementById('dlg'),nok=document.getElementById('nok'),nf=document.getElementById('nform');
+const dlg=document.getElementById('dlg');
 let last=null;
 const close=()=>{dlg.classList.remove('open');last&&last.focus()};
-grid.addEventListener('click',e=>{const b=e.target.closest('button[data-n]');if(!b)return;last=b;document.getElementById('dt').textContent=b.dataset.n;nok.hidden=true;nf.reset();dlg.classList.add('open');nf.querySelector('input').focus()});
+grid.addEventListener('click',e=>{const b=e.target.closest('button[data-n]');if(!b)return;last=b;document.getElementById('dt').textContent=b.dataset.n;dlg.classList.add('open');dlg.querySelector('.x').focus()});
 dlg.querySelector('.x').addEventListener('click',close);
 dlg.addEventListener('click',e=>{if(e.target===dlg)close()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dlg.classList.contains('open'))close()});
-nf.addEventListener('submit',e=>{e.preventDefault();if(!nf.checkValidity()){nf.reportValidity();return}nok.hidden=false});
 const qf=document.getElementById('qform');
-qf.addEventListener('submit',e=>{e.preventDefault();if(!qf.checkValidity()){qf.reportValidity();return}document.getElementById('qok').hidden=false;qf.reset()});
+qf.addEventListener('submit',e=>{e.preventDefault();if(!qf.checkValidity()){qf.reportValidity();return}const d=new FormData(qf);const body=`Name: ${d.get('name')}\nE-Mail: ${d.get('email')}\nSchnitt: ${d.get('schnitt')}\n\n${d.get('frage')}`;location.href='mailto:kontakt@gretalouisacreates.com?subject='+encodeURIComponent('Frage zu '+(d.get('schnitt')||'einem Schnitt'))+'&body='+encodeURIComponent(body);document.getElementById('qok').hidden=false});
 }
 </script>
 </body>
