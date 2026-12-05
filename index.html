@@ -49,6 +49,7 @@ h3{font-size:20px;font-weight:600}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:0;font:600 16px "Bricolage Grotesque",sans-serif;cursor:pointer;text-decoration:none}
 .btn.y{background:var(--paper);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
 .btn.b{background:var(--brown);color:#fbfaf7}
+.btn:disabled{opacity:.4;cursor:not-allowed}
 .btn.o{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
 .btn:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #c9a227;outline-offset:2px}
 
@@ -368,10 +369,10 @@ footer .wrap{flex-direction:column}
 <form id="qform" novalidate>
 <label>Dein Name<input name="name" autocomplete="name" required></label>
 <label>E-Mail für meine Antwort<input name="email" type="email" autocomplete="email" required></label>
-<label>Zu welchem Schnitt?<input name="schnitt" placeholder="z. B. Moon Tasche"></label>
+<label>Zu welchem Schnitt?<input name="schnitt" placeholder="z. B. Moon Tasche" required></label>
 <label>Deine Frage<textarea name="frage" required></textarea></label>
 <label class="chk"><input type="checkbox" required><span>Ich bin einverstanden, dass meine Angaben zur Beantwortung verwendet werden (siehe <a href="datenschutz.html">Datenschutz</a>).</span></label>
-<button class="btn b" type="submit">Frage per E-Mail senden</button>
+<button class="btn b" type="submit" id="qsend" disabled>Absenden</button>
 <div id="qok" class="ok" hidden>Dein Mailprogramm öffnet sich mit deiner Frage. Einfach abschicken! Falls nichts passiert, schreib direkt an kontakt@gretalouisacreates.com.</div>
 </form>
 <div>
@@ -491,6 +492,7 @@ const setm=o=>{ml.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);
 mb.addEventListener('click',()=>setm(!ml.classList.contains('open')));
 ml.addEventListener('click',e=>{if(e.target.closest('a'))setm(false)});
 const qf=document.getElementById('qform');
+const qs=document.getElementById('qsend');const qchk=()=>{qs.disabled=![...qf.elements].filter(x=>x.required).every(x=>x.type==='checkbox'?x.checked:x.value.trim()!=='')||!qf.checkValidity()};qf.addEventListener('input',qchk);qf.addEventListener('change',qchk);qchk();
 qf.addEventListener('submit',e=>{e.preventDefault();if(!qf.checkValidity()){qf.reportValidity();return}const d=new FormData(qf);const body=`Name: ${d.get('name')}\nE-Mail: ${d.get('email')}\nSchnitt: ${d.get('schnitt')}\n\n${d.get('frage')}`;location.href='mailto:kontakt@gretalouisacreates.com?subject='+encodeURIComponent('Frage zu '+(d.get('schnitt')||'einem Schnitt'))+'&body='+encodeURIComponent(body);document.getElementById('qok').hidden=false});
 }
 </script>
