@@ -246,6 +246,7 @@ footer ul{display:flex;gap:18px;list-style:none;margin:0;padding:0;flex-wrap:wra
 <button type="button" data-f="alle" aria-pressed="true">Alle</button>
 <button type="button" data-f="Kleidung" aria-pressed="false">Kleidung</button>
 <button type="button" data-f="Taschen &amp; Accessoires" aria-pressed="false">Taschen &amp; Accessoires</button>
+<button type="button" data-f="Anfängerin" aria-pressed="false">Für Anfängerinnen</button>
 </div>
 <div class="grid" id="patterns"></div>
 </div>
@@ -340,11 +341,11 @@ footer ul{display:flex;gap:18px;list-style:none;margin:0;padding:0;flex-wrap:wra
 // Schnittmuster: n = Name, c = Kategorie, d = Beschreibung, r = Reel, i = Bild (lokal, z. B. img/schuerze.jpg)
 const IG="https://www.instagram.com/gretalouisacreates/";
 const P=[
-{id:"schuerze",n:"Schürze",c:"Taschen & Accessoires",d:"Meine Schürze für Nähtisch und Küche. Tür 1 im Adventskalender.",r:"https://www.instagram.com/reel/Dgc7RETpVno/",s:"apron",i:""},
-{id:"baggy",n:"Baggy Jogginghose",c:"Kleidung",d:"Bequeme, weite Jogginghose für jeden Tag.",r:"https://www.instagram.com/reel/DeuIQFWOsn0/",s:"pants",i:""},
-{id:"halfzip",n:"Half Zip Pullover",c:"Kleidung",d:"Kuscheliger Pullover mit halbem Reißverschluss.",r:"https://www.instagram.com/reel/De66IPQu76a/",s:"shirt",i:""},
-{id:"longsleeve",n:"Oversized Longsleeve",c:"Kleidung",d:"Lässiges Langarmshirt mit weitem Schnitt.",r:"https://www.instagram.com/reel/Dfr3gATJSYU/",s:"shirt",i:""},
-{id:"moon",n:"Moon Tasche",c:"Taschen & Accessoires",d:"Halbmond-Tasche für den Alltag.",r:"https://www.instagram.com/reel/DfXZz81JHEY/",s:"moon",i:""},
+{id:"schuerze",a:1,n:"Schürze",c:"Taschen & Accessoires",d:"Meine Schürze für Nähtisch und Küche. Tür 1 im Adventskalender.",r:"https://www.instagram.com/reel/Dgc7RETpVno/",s:"apron",i:""},
+{id:"baggy",a:1,n:"Baggy Jogginghose",c:"Kleidung",d:"Bequeme, weite Jogginghose für jeden Tag.",r:"https://www.instagram.com/reel/DeuIQFWOsn0/",s:"pants",i:""},
+{id:"halfzip",a:2,n:"Half Zip Pullover",c:"Kleidung",d:"Kuscheliger Pullover mit halbem Reißverschluss.",r:"https://www.instagram.com/reel/De66IPQu76a/",s:"shirt",i:""},
+{id:"longsleeve",a:1,n:"Oversized Longsleeve",c:"Kleidung",d:"Lässiges Langarmshirt mit weitem Schnitt.",r:"https://www.instagram.com/reel/Dfr3gATJSYU/",s:"shirt",i:""},
+{id:"moon",a:2,n:"Moon Tasche",c:"Taschen & Accessoires",d:"Halbmond-Tasche für den Alltag.",r:"https://www.instagram.com/reel/DfXZz81JHEY/",s:"moon",i:""},
 {id:"yoga",n:"Yoga-Bag",c:"Taschen & Accessoires",d:"Lange Tasche für deine Yogamatte.",r:"https://www.instagram.com/reel/DeKCe1sOczZ/",s:"yoga",i:""}];
 // Adventskalender: Datum der Adventssonntage, p = id des Schnittmusters (leer = noch geheim)
 const A=[{d:"2026-11-29",l:"1. Advent",p:"schuerze"},{d:"2026-12-06",l:"2. Advent",p:""},{d:"2026-12-13",l:"3. Advent",p:""},{d:"2026-12-20",l:"4. Advent",p:""}];
@@ -362,7 +363,7 @@ const F=[
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const grid=document.getElementById('patterns');
 const th=p=>p.i?`<div class="th" style="background-image:url('${esc(p.i)}')"></div>`:`<div class="th" style="color:var(--brown2)"><svg viewBox="0 0 120 100" aria-hidden="true">${S[p.s]}</svg></div>`;
-const render=f=>{grid.innerHTML=P.filter(p=>f==='alle'||p.c===f).map(p=>`<article class="pc" id="muster-${p.id}">${th(p)}<h3>${esc(p.n)}</h3><div class="tags"><span class="tag">${esc(p.c)}</span></div><p>${esc(p.d)}</p><a class="lk" href="${esc(p.r)}" target="_blank" rel="noopener">Reel auf Instagram ansehen</a><button class="btn y" type="button" data-n="${esc(p.n)}">Kostenlos holen</button></article>`).join('')};
+const render=f=>{grid.innerHTML=P.filter(p=>f==='alle'||p.c===f||(f==='Anfängerin'&&p.a===1)).map(p=>`<article class="pc" id="muster-${p.id}">${th(p)}<h3>${esc(p.n)}</h3><div class="tags"><span class="tag">${esc(p.c)}</span>${p.a===1?'<span class="tag">Anfängerfreundlich</span>':p.a===2?'<span class="tag">Einfach, mit Reißverschluss</span>':''}</div><p>${esc(p.d)}</p><a class="lk" href="${esc(p.r)}" target="_blank" rel="noopener">Reel auf Instagram ansehen</a><button class="btn y" type="button" data-n="${esc(p.n)}">Kostenlos holen</button></article>`).join('')};
 render('alle');
 document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));render(b.dataset.f)}));
 const rl=document.getElementById('reels');
@@ -372,7 +373,7 @@ const today=new Date().toISOString().slice(0,10);
 const fmt=d=>new Date(d+'T12:00:00').toLocaleDateString('de-DE',{day:'numeric',month:'long'});
 document.getElementById('doors').innerHTML=A.map((t,i)=>{const p=P.find(x=>x.id===t.p);
 if(p&&t.d<=today)return `<article class="door"><span class="num">${i+1}</span><span class="dt">${esc(t.l)} · ${fmt(t.d)}</span>${reel(p)}<a class="btn b" href="#muster-${p.id}">Zum Schnittmuster</a></article>`;
-return `<article class="door locked"><div><span class="num">${i+1}</span><br><span class="dt">${esc(t.l)}</span></div><p>Dieses Türchen öffnet sich am ${fmt(t.d)}.</p><span class="lock">🔒 Noch geschlossen</span></article>`}).join('');
+return `<article class="door locked"><div><span class="num">${i+1}</span><br><span class="dt">${esc(t.l)}</span></div><p>${t.d<=today?'Hier geht es ganz bald weiter.':`Dieses Türchen öffnet sich am ${fmt(t.d)}.`}</p><span class="lock">🔒 Noch geschlossen</span></article>`}).join('');
 document.getElementById('doors').addEventListener('click',e=>{const a=e.target.closest('a[href^="#muster-"]');if(!a)return;e.preventDefault();document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f==='alle'));render('alle');document.querySelector(a.getAttribute('href')).scrollIntoView()});
 const rp=document.getElementById('rprev'),rn=document.getElementById('rnext');
 const rupd=()=>{rp.disabled=rl.scrollLeft<4;rn.disabled=rl.scrollLeft+rl.clientWidth>=rl.scrollWidth-4};
