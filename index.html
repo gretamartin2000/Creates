@@ -123,7 +123,7 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:16px;paddi
 .door .lock{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--soft)}
 .door .reel{max-width:240px}
 .door .btn{align-self:flex-start;min-height:44px;padding:0 18px;font-size:15px}
-.pc .th{overflow:hidden;background-size:cover;background-position:center 30%}
+.pc .th{overflow:hidden;background-size:cover;background-position:center;aspect-ratio:4/5}
 .pc .lk{font-size:14px;font-weight:600}
 
 .advent h3.sub{font-size:clamp(22px,2.4vw,28px);margin-top:40px}
@@ -155,6 +155,8 @@ details p{margin:0 0 16px;color:var(--soft)}
 .about .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:center}
 .portrait{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:14px;background:var(--card)}
 .about p{color:var(--soft);max-width:58ch}
+.pics{position:relative;margin:0 28px 28px 0}
+.pics .inset{position:absolute;right:-28px;bottom:-28px;width:44%;aspect-ratio:4/5;height:auto;object-fit:cover;object-position:center 35%;border-radius:12px;border:5px solid var(--paper);box-shadow:0 10px 30px rgba(46,33,25,.18)}
 
 .offers{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:34px}
 .of{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px}
@@ -201,7 +203,9 @@ nav{flex-wrap:nowrap;padding:10px 16px}
 .hero p{font-size:16px;margin:14px 0 22px}
 .hero .wrap{gap:22px}
 .photo{order:-1;justify-self:stretch;max-width:none;aspect-ratio:1/1;object-position:center 25%;border-radius:14px}
-.portrait{aspect-ratio:4/3;object-position:center 45%;max-width:none}
+.portrait{aspect-ratio:4/3;object-position:center 30%;max-width:none}
+.pics{margin:0 0 24px}
+.pics .inset{right:14px;bottom:-24px;width:36%;border-width:4px}
 .about .wrap{gap:22px}
 .lead{font-size:16px}
 .offers,.grid,.doors{margin-top:24px;gap:12px}
@@ -283,7 +287,7 @@ footer .wrap{flex-direction:column}
 
 <section class="band about" id="ueber">
 <div class="wrap">
-<img class="portrait" src="img/naehen.jpg" width="1000" height="1510" alt="Greta näht an ihrer Nähmaschine" loading="lazy">
+<div class="pics"><img class="portrait" src="img/portrait.jpg" width="800" height="1000" alt="Porträt von Greta draußen in den Bergen" loading="lazy"><img class="inset" src="img/naehen.jpg" width="1000" height="1510" alt="Greta an ihrer Nähmaschine" loading="lazy"></div>
 <div>
 <h2>Hi, ich bin <span class="serif">Greta.</span></h2>
 <p>Ich nähe seit einigen Jahren meine eigene Kleidung, weil ich Dinge tragen will, die wirklich passen und eine Geschichte haben. Fast Fashion war mir zu schnell, also habe ich angefangen, selbst zu machen.</p>
@@ -420,13 +424,13 @@ footer .wrap{flex-direction:column}
 // Schnittmuster: n = Name, c = Kategorie, d = Beschreibung, r = Reel, i = Reel-Titelbild (Slider, Adventskalender), pi = Produktbild für die Karte, dl = Download-Link
 const IG="https://www.instagram.com/gretalouisacreates/";
 const P=[
-{id:"schuerze",a:1,n:"Schürze",c:"Taschen & Accessoires",d:"Meine Schürze für Nähtisch und Küche. Tür 1 im Adventskalender.",r:"https://www.instagram.com/reel/Dgc7RETpVno/",dl:"https://drive.google.com/file/d/1hC4OZ1JEN9ILu_osWjwer_D0IOzKFBrf/view",s:"apron",i:"img/schuerze.jpg"},
-{id:"baggy",a:1,n:"Baggy Jogginghose",c:"Kleidung",d:"Bequeme, weite Jogginghose für jeden Tag.",r:"https://www.instagram.com/reel/DeuIQFWOsn0/",s:"pants",i:"img/baggy.jpg"},
-{id:"herbstjacke",n:"Herbstjacke",c:"Kleidung",d:"Leichte Übergangsjacke für die kühlen Tage.",r:"https://www.instagram.com/reel/Df7h2X3uwtR/",s:"shirt",i:"img/herbstjacke.jpg"},
-{id:"halfzip",a:2,n:"Half Zip Pullover",c:"Kleidung",d:"Kuscheliger Pullover mit halbem Reißverschluss.",r:"https://www.instagram.com/reel/De66IPQu76a/",s:"shirt",i:"img/halfzip.jpg"},
-{id:"longsleeve",a:1,n:"Oversized Longsleeve",c:"Kleidung",d:"Lässiges Langarmshirt mit weitem Schnitt.",r:"https://www.instagram.com/reel/Dfr3gATJSYU/",s:"shirt",i:"img/longsleeve.jpg"},
-{id:"moon",a:2,n:"Moon Tasche",c:"Taschen & Accessoires",d:"Halbmond-Tasche für den Alltag.",r:"https://www.instagram.com/reel/DfXZz81JHEY/",s:"moon",i:"img/moon.jpg"},
-{id:"yoga",n:"Yoga-Bag",c:"Taschen & Accessoires",d:"Lange Tasche für deine Yogamatte.",r:"https://www.instagram.com/reel/DeKCe1sOczZ/",s:"yoga",i:"img/yoga.jpg"}];
+{id:"schuerze",pi:"img/p-schuerze.jpg",a:1,n:"Schürze",c:"Taschen & Accessoires",d:"Meine Schürze für Nähtisch und Küche. Tür 1 im Adventskalender.",r:"https://www.instagram.com/reel/Dgc7RETpVno/",dl:"https://drive.google.com/file/d/1hC4OZ1JEN9ILu_osWjwer_D0IOzKFBrf/view",s:"apron",i:"img/schuerze.jpg"},
+{id:"baggy",pi:"img/p-baggy.jpg",a:1,n:"Baggy Jogginghose",c:"Kleidung",d:"Bequeme, weite Jogginghose für jeden Tag.",r:"https://www.instagram.com/reel/DeuIQFWOsn0/",s:"pants",i:"img/baggy.jpg"},
+{id:"herbstjacke",pi:"img/p-herbstjacke.jpg",n:"Herbstjacke",c:"Kleidung",d:"Leichte Übergangsjacke für die kühlen Tage.",r:"https://www.instagram.com/reel/Df7h2X3uwtR/",s:"shirt",i:"img/herbstjacke.jpg"},
+{id:"halfzip",pi:"img/p-halfzip.jpg",a:2,n:"Half Zip Pullover",c:"Kleidung",d:"Kuscheliger Pullover mit halbem Reißverschluss.",r:"https://www.instagram.com/reel/De66IPQu76a/",s:"shirt",i:"img/halfzip.jpg"},
+{id:"longsleeve",pi:"img/p-longsleeve.jpg",a:1,n:"Oversized Longsleeve",c:"Kleidung",d:"Lässiges Langarmshirt mit weitem Schnitt.",r:"https://www.instagram.com/reel/Dfr3gATJSYU/",s:"shirt",i:"img/longsleeve.jpg"},
+{id:"moon",pi:"img/p-moon.jpg",a:2,n:"Moon Tasche",c:"Taschen & Accessoires",d:"Halbmond-Tasche für den Alltag.",r:"https://www.instagram.com/reel/DfXZz81JHEY/",s:"moon",i:"img/moon.jpg"},
+{id:"yoga",pi:"img/p-yoga.jpg",n:"Yoga-Bag",c:"Taschen & Accessoires",d:"Lange Tasche für deine Yogamatte.",r:"https://www.instagram.com/reel/DeKCe1sOczZ/",s:"yoga",i:"img/yoga.jpg"}];
 // Verlosung: leer lassen (G=null), solange keine läuft. r = Link zum Instagram-Post, i = Bild, e = Teilnahmeschluss (JJJJ-MM-TT)
 const G={t:"10.000 × Danke: Gewinne dein maßgeschneidertes Schnittmuster",d:"Ihr seid eine ganz besondere Näh-Community, und ich möchte euch etwas zurückgeben. Eine Person gewinnt ein kostenloses, maßangefertigtes Schnittmuster. Dein Traumteil besprechen wir vorher ganz genau im 1:1. So bist du dabei: Folge @gretalouisacreates auf Instagram und kommentiere unter dem Beitrag, welches Teil du dir wünschst.",r:"https://www.instagram.com/p/DgiCIUajpwB/",i:"img/verlosung.jpg",e:"2026-12-18",n:"Teilnahme bis 18. Dezember, 23:59 Uhr. Die Gewinnerin oder den Gewinner lose ich danach zufällig aus und schreibe sie oder ihn per DM an, und zwar nur von @gretalouisacreates. Ab 18 Jahren, Wohnsitz in Deutschland. Keine Barauszahlung. Keine Verbindung zu Instagram oder Meta."}; // Beispiel: {t:"Titel",d:"Was es zu gewinnen gibt und wie man mitmacht",r:"https://www.instagram.com/p/...",i:"",e:"2026-12-15"}
 // Adventskalender: Datum der Adventssonntage, p = id des Schnittmusters (leer = noch geheim)
@@ -445,7 +449,7 @@ const F=[
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const grid=document.getElementById('patterns');
 const th=p=>p.pi?`<div class="th" style="background-image:url('${esc(p.pi)}')"></div>`:`<div class="th" style="color:var(--brown2)"><svg viewBox="0 0 120 100" aria-hidden="true">${S[p.s]}</svg></div>`;
-const render=f=>{grid.innerHTML=P.filter(p=>f==='alle'||p.c===f||(f==='Anfängerin'&&p.a===1)).map(p=>`<article class="pc" id="muster-${p.id}">${th(p)}<h3>${esc(p.n)}</h3><div class="tags"><span class="tag">${esc(p.c)}</span>${p.a===1?'<span class="tag">Anfängerfreundlich</span>':p.a===2?'<span class="tag">Einfach, mit Reißverschluss</span>':''}</div><p>${esc(p.d)}</p><a class="lk" href="${esc(p.r)}" target="_blank" rel="noopener">Reel ansehen</a>${p.dl?`<a class="btn b" href="${esc(p.dl)}" target="_blank" rel="noopener">Schnittmuster herunterladen</a>`:`<button class="btn y" type="button" data-n="${esc(p.n)}">Kostenlos holen</button>`}</article>`).join('')};
+const render=f=>{grid.innerHTML=P.filter(p=>f==='alle'||p.c===f||(f==='Anfängerin'&&p.a===1)).map(p=>`<article class="pc" id="muster-${p.id}">${th(p)}<h3>${esc(p.n)}</h3><div class="tags"><span class="tag">${esc(p.c)}</span>${p.a===1?'<span class="tag">Anfängerfreundlich</span>':p.a===2?'<span class="tag">Einfach, mit Reißverschluss</span>':''}</div><p>${esc(p.d)}</p><a class="lk" href="${esc(p.r)}" target="_blank" rel="noopener">Reel ansehen</a>${p.dl?`<a class="btn b" href="${esc(p.dl)}" target="_blank" rel="noopener">Herunterladen</a>`:`<button class="btn y" type="button" data-n="${esc(p.n)}">Kostenlos holen</button>`}</article>`).join('')};
 render('alle');
 document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));render(b.dataset.f)}));
 const rl=document.getElementById('reels');
