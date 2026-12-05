@@ -322,7 +322,7 @@ footer .wrap{flex-direction:column}
 <section class="band" id="schnittmuster">
 <div class="wrap">
 <h2>Kostenlose <span class="serif">Schnittmuster</span></h2>
-<p class="lead">Alle Schnitte habe ich selbst entwickelt und genäht. Nach und nach kannst du sie hier kostenlos herunterladen. Bis ein Muster freigeschaltet ist, bekommst du es weiterhin über Instagram.</p>
+<p class="lead">Alle Schnitte habe ich selbst entwickelt und genäht. Nach und nach kannst du sie hier kostenlos herunterladen. Bis die Anmeldung per E-Mail startet, bekommst du jedes Muster über einen Kommentar unter dem passenden Reel.</p>
 <div class="filters" role="group" aria-label="Filtern">
 <button type="button" data-f="alle" aria-pressed="true">Alle</button>
 <button type="button" data-f="Kleidung" aria-pressed="false">Kleidung</button>
@@ -413,7 +413,9 @@ footer .wrap{flex-direction:column}
 <div class="box">
 <button class="x" type="button" aria-label="Schließen">×</button>
 <h3 id="dt">Schnittmuster</h3>
-<p style="color:var(--soft);margin:12px 0 0;font-size:16px">Der Download-Bereich startet in Kürze. Bis dahin bekommst du das Schnittmuster so: kommentiere „Muster“ unter dem passenden Beitrag auf <a href="https://www.instagram.com/gretalouisacreates/">Instagram</a> oder schreib mir an <a href="mailto:kontakt@gretalouisacreates.com">kontakt@gretalouisacreates.com</a>.</p>
+<p style="color:var(--soft);margin:12px 0 0;font-size:16px">So bekommst du das Schnittmuster: Kommentiere <strong id="dkw" style="color:var(--ink)"></strong> unter meinem Reel auf Instagram, dann schicke ich es dir.</p>
+<a class="btn b" id="dreel" href="#" target="_blank" rel="noopener" style="margin-top:18px">Zum Reel auf Instagram</a>
+<p style="color:var(--soft);margin:16px 0 0;font-size:14px">Bitte schreib mir dafür keine E-Mail, im Moment klappt es nur über den Kommentar. Die Anmeldung per E-Mail kommt bald.</p>
 </div>
 </div>
 
@@ -423,12 +425,12 @@ footer .wrap{flex-direction:column}
 const IG="https://www.instagram.com/gretalouisacreates/";
 const P=[
 {id:"schuerze",pi:"img/p-schuerze.jpg",a:1,n:"Schürze",c:"Taschen & Accessoires",d:"Meine Schürze für Nähtisch und Küche. Tür 1 im Adventskalender.",r:"https://www.instagram.com/reel/Dgc7RETpVno/",dl:"https://drive.google.com/file/d/1hC4OZ1JEN9ILu_osWjwer_D0IOzKFBrf/view",s:"apron",i:"img/schuerze.jpg?v=2"},
-{id:"baggy",pi:"img/p-baggy.jpg",a:1,n:"Baggy Jogginghose",c:"Kleidung",d:"Bequeme, weite Jogginghose für jeden Tag.",r:"https://www.instagram.com/reel/DeuIQFWOsn0/",s:"pants",i:"img/baggy.jpg?v=2"},
-{id:"herbstjacke",pi:"img/p-herbstjacke.jpg",n:"Herbstjacke",c:"Kleidung",d:"Leichte Übergangsjacke für die kühlen Tage.",r:"https://www.instagram.com/reel/Df7h2X3uwtR/",s:"shirt",i:"img/herbstjacke.jpg?v=2"},
-{id:"halfzip",pi:"img/p-halfzip.jpg",a:2,n:"Half Zip Pullover",c:"Kleidung",d:"Kuscheliger Pullover mit halbem Reißverschluss.",r:"https://www.instagram.com/reel/De66IPQu76a/",s:"shirt",i:"img/halfzip.jpg?v=2"},
-{id:"longsleeve",pi:"img/p-longsleeve.jpg",a:1,n:"Oversized Longsleeve",c:"Kleidung",d:"Lässiges Langarmshirt mit weitem Schnitt.",r:"https://www.instagram.com/reel/Dfr3gATJSYU/",s:"shirt",i:"img/longsleeve.jpg?v=2"},
-{id:"moon",pi:"img/p-moon.jpg",a:2,n:"Moon Tasche",c:"Taschen & Accessoires",d:"Halbmond-Tasche für den Alltag.",r:"https://www.instagram.com/reel/DfXZz81JHEY/",s:"moon",i:"img/moon.jpg?v=2"},
-{id:"yoga",pi:"img/p-yoga.jpg",n:"Yoga-Bag",c:"Taschen & Accessoires",d:"Lange Tasche für deine Yogamatte.",r:"https://www.instagram.com/reel/DeKCe1sOczZ/",s:"yoga",i:"img/yoga.jpg?v=2"}];
+{id:"baggy",kw:"baggy",pi:"img/p-baggy.jpg",a:1,n:"Baggy Jogginghose",c:"Kleidung",d:"Bequeme, weite Jogginghose für jeden Tag.",r:"https://www.instagram.com/reel/DeuIQFWOsn0/",s:"pants",i:"img/baggy.jpg?v=2"},
+{id:"herbstjacke",kw:"Herbst",pi:"img/p-herbstjacke.jpg",n:"Herbstjacke",c:"Kleidung",d:"Leichte Übergangsjacke für die kühlen Tage.",r:"https://www.instagram.com/reel/Df7h2X3uwtR/",s:"shirt",i:"img/herbstjacke.jpg?v=2"},
+{id:"halfzip",kw:"Half",pi:"img/p-halfzip.jpg",a:2,n:"Half Zip Pullover",c:"Kleidung",d:"Kuscheliger Pullover mit halbem Reißverschluss.",r:"https://www.instagram.com/reel/De66IPQu76a/",s:"shirt",i:"img/halfzip.jpg?v=2"},
+{id:"longsleeve",kw:"over",pi:"img/p-longsleeve.jpg",a:1,n:"Oversized Longsleeve",c:"Kleidung",d:"Lässiges Langarmshirt mit weitem Schnitt.",r:"https://www.instagram.com/reel/Dfr3gATJSYU/",s:"shirt",i:"img/longsleeve.jpg?v=2"},
+{id:"moon",kw:"moon",pi:"img/p-moon.jpg",a:2,n:"Moon Tasche",c:"Taschen & Accessoires",d:"Halbmond-Tasche für den Alltag.",r:"https://www.instagram.com/reel/DfXZz81JHEY/",s:"moon",i:"img/moon.jpg?v=2"},
+{id:"yoga",kw:"Yoga",pi:"img/p-yoga.jpg",n:"Yoga-Bag",c:"Taschen & Accessoires",d:"Lange Tasche für deine Yogamatte.",r:"https://www.instagram.com/reel/DeKCe1sOczZ/",s:"yoga",i:"img/yoga.jpg?v=2"}];
 // Verlosung: leer lassen (G=null), solange keine läuft. r = Link zum Instagram-Post, i = Bild, e = Teilnahmeschluss (JJJJ-MM-TT)
 const G={t:"10.000 × Danke: Gewinne dein maßgeschneidertes Schnittmuster",d:"Ihr seid eine ganz besondere Näh-Community, und ich möchte euch etwas zurückgeben. Eine Person gewinnt ein kostenloses, maßangefertigtes Schnittmuster. Dein Traumteil besprechen wir vorher ganz genau im 1:1. So bist du dabei: Folge @gretalouisacreates auf Instagram und kommentiere unter dem Beitrag, welches Teil du dir wünschst.",r:"https://www.instagram.com/p/DgiCIUajpwB/",i:"img/verlosung.jpg",e:"2026-12-18",n:"Teilnahme bis 18. Dezember, 23:59 Uhr. Die Gewinnerin oder den Gewinner lose ich danach zufällig aus und schreibe sie oder ihn per DM an, und zwar nur von @gretalouisacreates. Ab 18 Jahren, Wohnsitz in Deutschland. Keine Barauszahlung. Keine Verbindung zu Instagram oder Meta."}; // Beispiel: {t:"Titel",d:"Was es zu gewinnen gibt und wie man mitmacht",r:"https://www.instagram.com/p/...",i:"",e:"2026-12-15"}
 // Adventskalender: Datum der Adventssonntage, p = id des Schnittmusters (leer = noch geheim)
@@ -469,7 +471,7 @@ document.getElementById('faq').innerHTML=F.map(f=>`<details><summary>${esc(f.q)}
 const dlg=document.getElementById('dlg');
 let last=null;
 const close=()=>{dlg.classList.remove('open');last&&last.focus()};
-grid.addEventListener('click',e=>{const b=e.target.closest('button[data-n]');if(!b)return;last=b;document.getElementById('dt').textContent=b.dataset.n;dlg.classList.add('open');dlg.querySelector('.x').focus()});
+grid.addEventListener('click',e=>{const b=e.target.closest('button[data-n]');if(!b)return;last=b;const pp=P.find(x=>x.n===b.dataset.n);document.getElementById('dt').textContent=b.dataset.n;document.getElementById('dkw').textContent='„'+(pp.kw||'Muster')+'“';document.getElementById('dreel').href=pp.r;dlg.classList.add('open');dlg.querySelector('.x').focus()});
 dlg.querySelector('.x').addEventListener('click',close);
 dlg.addEventListener('click',e=>{if(e.target===dlg)close()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dlg.classList.contains('open'))close()});
