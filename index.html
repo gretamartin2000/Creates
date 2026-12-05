@@ -69,7 +69,7 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:16px;paddi
 .hero p{font-size:18px;color:var(--soft);max-width:46ch;margin:18px 0 26px}
 
 .acts{display:flex;gap:12px;flex-wrap:wrap}
-.photo{aspect-ratio:4/3;border-radius:16px;background:var(--paper);display:grid;place-items:center;color:var(--soft);font-size:14px;text-align:center;padding:20px}
+.photo{display:block;width:100%;max-width:520px;justify-self:end;aspect-ratio:4/5;height:auto;max-height:680px;object-fit:cover;object-position:center 40%;border-radius:16px;background:var(--paper)}
 
 /* freebies */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px;margin-top:34px}
@@ -153,7 +153,7 @@ details p{margin:0 0 16px;color:var(--soft)}
 /* ueber */
 .about{background:var(--paper)}
 .about .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:center}
-.portrait{aspect-ratio:4/5;border-radius:14px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;color:var(--soft);font-size:14px;text-align:center;padding:20px}
+.portrait{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:14px;background:var(--card)}
 .about p{color:var(--soft);max-width:58ch}
 
 .offers{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:34px}
@@ -179,13 +179,82 @@ footer ul{display:flex;gap:18px;list-style:none;margin:0;padding:0;flex-wrap:wra
 .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:var(--paper);color:var(--ink);font-size:22px;cursor:pointer}
 
 @media(max-width:820px){.hero .wrap,.two,.about .wrap{grid-template-columns:minmax(0,1fr)}.hero .txt{padding-bottom:0}.portrait{max-width:320px}}
+
+/* mobile */
+.menu{display:none}
+@media(max-width:820px){
+body{font-size:16px}
+nav{flex-wrap:nowrap;padding:10px 16px}
+.menu{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:var(--paper);color:var(--ink);cursor:pointer}
+.menu span,.menu span::before,.menu span::after{display:block;width:18px;height:2px;background:currentColor;border-radius:2px;position:relative;transition:transform .2s}
+.menu span::before,.menu span::after{content:"";position:absolute;left:0}
+.menu span::before{top:-6px}.menu span::after{top:6px}
+.menu[aria-expanded=true] span{background:transparent}
+.menu[aria-expanded=true] span::before{transform:translateY(6px) rotate(45deg)}
+.menu[aria-expanded=true] span::after{transform:translateY(-6px) rotate(-45deg)}
+.links{display:none;position:absolute;top:100%;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--line);flex-direction:column;padding:8px 12px 14px;gap:0;box-shadow:0 12px 24px rgba(46,33,25,.08)}
+.links.open{display:flex}
+.links a{padding:13px 12px;font-size:17px;border-radius:10px}
+.band{padding:44px 18px}
+.hero{padding-top:28px}
+.hero h1{font-size:36px}
+.hero p{font-size:16px;margin:14px 0 22px}
+.hero .wrap{gap:22px}
+.photo{order:-1;justify-self:stretch;max-width:none;aspect-ratio:4/3;object-position:center 30%;border-radius:14px}
+.portrait{aspect-ratio:1/1;object-position:center 30%;max-width:none}
+.about .wrap{gap:22px}
+.lead{font-size:16px}
+.offers,.grid,.doors{margin-top:24px;gap:12px}
+.of{padding:18px}
+.filters{flex-wrap:nowrap;overflow-x:auto;margin:20px -18px 0;padding:0 18px 4px;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.filters button{flex:none}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pc{padding:10px;gap:6px;border-radius:12px}
+.pc .th{aspect-ratio:4/5;border-radius:8px}
+.pc h3{font-size:15px;line-height:1.2}
+.pc .tags{display:none}
+.pc p{font-size:13px;line-height:1.4}
+.pc .lk{font-size:12px}
+.pc .btn{min-height:40px;padding:0 12px;font-size:13px;align-self:stretch;justify-content:center}
+.doors{grid-template-columns:repeat(3,minmax(0,1fr))}
+.door{padding:14px;gap:8px;border-radius:12px}
+.door:not(.locked){grid-column:1/-1;display:grid;grid-template-columns:120px minmax(0,1fr);grid-template-rows:auto auto 1fr auto;column-gap:16px}
+.door:not(.locked) .reel{grid-column:1;grid-row:1/5;max-width:none}
+.door:not(.locked) .reel h3{display:none}
+.door:not(.locked) .num,.door:not(.locked) .dt{grid-column:2}
+.door:not(.locked) .btn{grid-column:2;grid-row:4;align-self:end;padding:0 14px}
+.door .num{font-size:40px}
+.door .ig{display:none}
+.door.locked{min-height:0;gap:10px}
+.door.locked p{font-size:12px;line-height:1.35}
+.door .lock{font-size:12px}
+.door .dt{font-size:11px}
+.gw{grid-template-columns:110px minmax(0,1fr);gap:14px;padding:14px;align-items:start}
+.gw .reel{max-width:none}
+.gw>div{display:contents}
+.gw .bdg{grid-column:2;align-self:start;justify-self:start;font-size:11px}
+.gw h3{grid-column:2;grid-row:1;margin:34px 0 0;font-size:17px;line-height:1.25}
+.gw .reel{grid-row:1}
+.gw p,.gw .btn{grid-column:1/-1}
+.gw .bdg{grid-row:1}
+.gw p{margin:0;font-size:15px}
+.soon{padding:18px;gap:12px}.soon .btn{margin-left:0}
+.rhead{margin-top:36px}
+.reels{grid-auto-columns:150px;gap:12px}
+.coop{margin-top:20px}
+.mailbox{padding:20px}
+footer .wrap{flex-direction:column}
+}
+@media(max-width:380px){.door:not(.locked){grid-template-columns:100px minmax(0,1fr)}}
 </style>
 </head>
 <body>
 <header>
 <nav aria-label="Hauptnavigation">
 <a class="logo" href="#top">greta<span>louisa</span>creates</a>
-<ul class="links">
+<button class="menu" type="button" aria-expanded="false" aria-controls="links" aria-label="Menü öffnen"><span></span></button>
+<ul class="links" id="links">
 <li><a href="#ueber">Über mich</a></li>
 <li><a href="#specials">Specials</a></li>
 <li><a href="#angebote">Angebote</a></li>
@@ -208,13 +277,13 @@ footer ul{display:flex;gap:18px;list-style:none;margin:0;padding:0;flex-wrap:wra
 <a class="btn y" href="#fragen">Frage stellen</a>
 </div>
 </div>
-<div class="photo">Hier kommt ein Foto von dir an der Nähmaschine hin</div>
+<img class="photo" src="img/hero.jpg" width="1000" height="1510" alt="Greta näht an ihrer Nähmaschine" fetchpriority="high">
 </div>
 </section>
 
 <section class="band about" id="ueber">
 <div class="wrap">
-<div class="portrait">Hier kommt dein Foto hin</div>
+<img class="portrait" src="img/portrait.jpg" width="800" height="1000" alt="Porträt von Greta draußen in den Bergen" loading="lazy">
 <div>
 <h2>Hi, ich bin <span class="serif">Greta.</span></h2>
 <p>Ich nähe seit einigen Jahren meine eigene Kleidung, weil ich Dinge tragen will, die wirklich passen und eine Geschichte haben. Fast Fashion war mir zu schnell, also habe ich angefangen, selbst zu machen.</p>
@@ -293,7 +362,7 @@ footer ul{display:flex;gap:18px;list-style:none;margin:0;padding:0;flex-wrap:wra
 <label>E-Mail für meine Antwort<input name="email" type="email" autocomplete="email" required></label>
 <label>Zu welchem Schnitt?<input name="schnitt" placeholder="z. B. Moon Tasche"></label>
 <label>Deine Frage<textarea name="frage" required></textarea></label>
-<label class="chk"><input type="checkbox" required> Ich bin einverstanden, dass meine Angaben zur Beantwortung verwendet werden (siehe <a href="datenschutz.html">Datenschutz</a>).</label>
+<label class="chk"><input type="checkbox" required><span>Ich bin einverstanden, dass meine Angaben zur Beantwortung verwendet werden (siehe <a href="datenschutz.html">Datenschutz</a>).</span></label>
 <button class="btn b" type="submit">Frage per E-Mail senden</button>
 <div id="qok" class="ok" hidden>Dein Mailprogramm öffnet sich mit deiner Frage. Einfach abschicken! Falls nichts passiert, schreib direkt an kontakt@gretalouisacreates.com.</div>
 </form>
@@ -377,7 +446,7 @@ const F=[
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const grid=document.getElementById('patterns');
 const th=p=>p.i?`<div class="th" style="background-image:url('${esc(p.i)}')"></div>`:`<div class="th" style="color:var(--brown2)"><svg viewBox="0 0 120 100" aria-hidden="true">${S[p.s]}</svg></div>`;
-const render=f=>{grid.innerHTML=P.filter(p=>f==='alle'||p.c===f||(f==='Anfängerin'&&p.a===1)).map(p=>`<article class="pc" id="muster-${p.id}">${th(p)}<h3>${esc(p.n)}</h3><div class="tags"><span class="tag">${esc(p.c)}</span>${p.a===1?'<span class="tag">Anfängerfreundlich</span>':p.a===2?'<span class="tag">Einfach, mit Reißverschluss</span>':''}</div><p>${esc(p.d)}</p><a class="lk" href="${esc(p.r)}" target="_blank" rel="noopener">Reel auf Instagram ansehen</a><button class="btn y" type="button" data-n="${esc(p.n)}">Kostenlos holen</button></article>`).join('')};
+const render=f=>{grid.innerHTML=P.filter(p=>f==='alle'||p.c===f||(f==='Anfängerin'&&p.a===1)).map(p=>`<article class="pc" id="muster-${p.id}">${th(p)}<h3>${esc(p.n)}</h3><div class="tags"><span class="tag">${esc(p.c)}</span>${p.a===1?'<span class="tag">Anfängerfreundlich</span>':p.a===2?'<span class="tag">Einfach, mit Reißverschluss</span>':''}</div><p>${esc(p.d)}</p><a class="lk" href="${esc(p.r)}" target="_blank" rel="noopener">Reel ansehen</a><button class="btn y" type="button" data-n="${esc(p.n)}">Kostenlos holen</button></article>`).join('')};
 render('alle');
 document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));render(b.dataset.f)}));
 const rl=document.getElementById('reels');
@@ -403,6 +472,10 @@ grid.addEventListener('click',e=>{const b=e.target.closest('button[data-n]');if(
 dlg.querySelector('.x').addEventListener('click',close);
 dlg.addEventListener('click',e=>{if(e.target===dlg)close()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dlg.classList.contains('open'))close()});
+const mb=document.querySelector('.menu'),ml=document.getElementById('links');
+const setm=o=>{ml.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'Menü schließen':'Menü öffnen')};
+mb.addEventListener('click',()=>setm(!ml.classList.contains('open')));
+ml.addEventListener('click',e=>{if(e.target.closest('a'))setm(false)});
 const qf=document.getElementById('qform');
 qf.addEventListener('submit',e=>{e.preventDefault();if(!qf.checkValidity()){qf.reportValidity();return}const d=new FormData(qf);const body=`Name: ${d.get('name')}\nE-Mail: ${d.get('email')}\nSchnitt: ${d.get('schnitt')}\n\n${d.get('frage')}`;location.href='mailto:kontakt@gretalouisacreates.com?subject='+encodeURIComponent('Frage zu '+(d.get('schnitt')||'einem Schnitt'))+'&body='+encodeURIComponent(body);document.getElementById('qok').hidden=false});
 }
