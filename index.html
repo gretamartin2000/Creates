@@ -112,6 +112,20 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:16px;paddi
 .reel.more .rt::after{display:none}
 .reel.more .rt span{color:#fbfaf7;font-weight:600;text-align:center;padding:16px;z-index:1}
 
+/* advent */
+.advent{background:light-dark(#f6f1e4,#231d17)}
+.doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:34px;align-items:start}
+.door{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:12px;min-height:100%}
+.door .num{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:600;font-size:56px;line-height:.9;color:var(--acc)}
+.door .dt{font-size:13px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;color:var(--soft)}
+.door.locked{background:repeating-linear-gradient(135deg,var(--card) 0 14px,light-dark(#faf6ec,#2d261f) 14px 28px);justify-content:space-between;min-height:260px}
+.door.locked p{margin:0;color:var(--soft);font-size:15px}
+.door .lock{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--soft)}
+.door .reel{max-width:240px}
+.door .btn{align-self:flex-start;min-height:44px;padding:0 18px;font-size:15px}
+.pc .th{overflow:hidden;background-size:cover;background-position:center}
+.pc .lk{font-size:14px;font-weight:600}
+
 /* fragen */
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:34px;align-items:start}
 form{display:grid;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,28px)}
@@ -164,6 +178,7 @@ footer ul{display:flex;gap:18px;list-style:none;margin:0;padding:0;flex-wrap:wra
 <a class="logo" href="#top">greta<span>louisa</span>creates</a>
 <ul class="links">
 <li><a href="#ueber">Über mich</a></li>
+<li><a href="#advent">Weihnachten</a></li>
 <li><a href="#angebote">Angebote</a></li>
 <li><a href="#schnittmuster">Schnittmuster</a></li>
 <li><a href="#videos">Videos</a></li>
@@ -202,6 +217,14 @@ footer ul{display:flex;gap:18px;list-style:none;margin:0;padding:0;flex-wrap:wra
 </div>
 </section>
 
+<section class="band advent" id="advent">
+<div class="wrap">
+<h2>Mein <span class="serif">Adventskalender</span></h2>
+<p class="lead">Vier Türchen für die vier Adventssonntage. Hinter jedem wartet ein neues Nähprojekt mit Reel und kostenlosem Schnittmuster.</p>
+<div class="doors" id="doors"></div>
+</div>
+</section>
+
 <section class="band" id="angebote">
 <div class="wrap">
 <h2>Wie ich dir <span class="serif">helfen kann</span></h2>
@@ -221,12 +244,10 @@ footer ul{display:flex;gap:18px;list-style:none;margin:0;padding:0;flex-wrap:wra
 <p class="lead">Alle Schnitte habe ich selbst entwickelt und genäht. Trag dich mit deiner E-Mail ein und du bekommst das Muster mit Anleitung direkt in dein Postfach.</p>
 <div class="filters" role="group" aria-label="Filtern">
 <button type="button" data-f="alle" aria-pressed="true">Alle</button>
-<button type="button" data-f="Taschen" aria-pressed="false">Taschen</button>
 <button type="button" data-f="Kleidung" aria-pressed="false">Kleidung</button>
-<button type="button" data-f="Anfängerin" aria-pressed="false">Für Anfängerinnen</button>
+<button type="button" data-f="Taschen &amp; Accessoires" aria-pressed="false">Taschen &amp; Accessoires</button>
 </div>
 <div class="grid" id="patterns"></div>
-<p class="note">Beschreibungen sind Platzhaltertexte, die wir mit deinen echten Infos und Fotos ersetzen.</p>
 </div>
 </section>
 
@@ -316,40 +337,43 @@ footer ul{display:flex;gap:18px;list-style:none;margin:0;padding:0;flex-wrap:wra
 
 <script>
 {
+// Schnittmuster: n = Name, c = Kategorie, d = Beschreibung, r = Reel, i = Bild (lokal, z. B. img/schuerze.jpg)
+const IG="https://www.instagram.com/gretalouisacreates/";
 const P=[
-{n:"Moon Tasche",c:"Taschen",a:true,d:"Halbmond-Tasche mit Rüschenträger. Mein Lieblingsschnitt für den Alltag.",s:"moon"},
-{n:"Tote Bag",c:"Taschen",a:true,d:"Der perfekte erste Schnitt: gerade Nähte, schnelles Erfolgserlebnis.",s:"tote"},
-{n:"Yoga-Bag",c:"Taschen",a:true,d:"Lange Tasche für deine Matte, mit Kordelzug.",s:"yoga"},
-{n:"Kulturbeutel",c:"Taschen",a:true,d:"Kleiner Beutel mit Reißverschluss, ideal zum Üben.",s:"tote"},
-{n:"Baggy Jogginghose",c:"Kleidung",a:false,d:"Bequeme, weite Jogginghose in den Größen S bis L.",s:"pants"},
-{n:"T-Shirt",c:"Kleidung",a:true,d:"Ein Basic-Shirt, das wirklich sitzt.",s:"shirt"},
-{n:"Half Zip Pullover",c:"Kleidung",a:false,d:"Kuscheliger Pulli mit halbem Reißverschluss.",s:"shirt"},
-{n:"Herbstjacke",c:"Kleidung",a:false,d:"Leichte Übergangsjacke für die kühlen Tage.",s:"shirt"}];
+{id:"schuerze",n:"Schürze",c:"Taschen & Accessoires",d:"Meine Schürze für Nähtisch und Küche. Tür 1 im Adventskalender.",r:"https://www.instagram.com/reel/Dgc7RETpVno/",s:"apron",i:""},
+{id:"baggy",n:"Baggy Jogginghose",c:"Kleidung",d:"Bequeme, weite Jogginghose für jeden Tag.",r:"https://www.instagram.com/reel/DeuIQFWOsn0/",s:"pants",i:""},
+{id:"halfzip",n:"Half Zip Pullover",c:"Kleidung",d:"Kuscheliger Pullover mit halbem Reißverschluss.",r:"https://www.instagram.com/reel/De66IPQu76a/",s:"shirt",i:""},
+{id:"longsleeve",n:"Oversized Longsleeve",c:"Kleidung",d:"Lässiges Langarmshirt mit weitem Schnitt.",r:"https://www.instagram.com/reel/Dfr3gATJSYU/",s:"shirt",i:""},
+{id:"moon",n:"Moon Tasche",c:"Taschen & Accessoires",d:"Halbmond-Tasche für den Alltag.",r:"https://www.instagram.com/reel/DfXZz81JHEY/",s:"moon",i:""},
+{id:"yoga",n:"Yoga-Bag",c:"Taschen & Accessoires",d:"Lange Tasche für deine Yogamatte.",r:"https://www.instagram.com/reel/DeKCe1sOczZ/",s:"yoga",i:""}];
+// Adventskalender: Datum der Adventssonntage, p = id des Schnittmusters (leer = noch geheim)
+const A=[{d:"2026-11-29",l:"1. Advent",p:"schuerze"},{d:"2026-12-06",l:"2. Advent",p:""},{d:"2026-12-13",l:"3. Advent",p:""},{d:"2026-12-20",l:"4. Advent",p:""}];
 const S={
+apron:'<path d="M42 8h36M42 8c0 14-6 22-6 22h48s-6-8-6-22M36 30l-12 6M84 30l12 6M36 30l-6 64h60l-6-64z" fill="none" stroke="currentColor" stroke-width="3"/>',
 moon:'<path d="M5 30 A55 55 0 0 0 115 30 A45 35 0 0 1 5 30Z" fill="none" stroke="currentColor" stroke-width="3"/>',
 tote:'<rect x="15" y="25" width="90" height="70" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><path d="M40 25 C40 0 80 0 80 25" fill="none" stroke="currentColor" stroke-width="3"/>',
 yoga:'<rect x="45" y="5" width="30" height="90" rx="12" fill="none" stroke="currentColor" stroke-width="3"/><path d="M50 18h20" stroke="currentColor" stroke-width="3"/>',
 pants:'<path d="M30 5h60l6 90h-26l-10-60-10 60H24z" fill="none" stroke="currentColor" stroke-width="3"/>',
 shirt:'<path d="M40 8l-28 16 10 18 10-6v58h56V36l10 6 10-18-28-16c-4 10-36 10-40 0z" fill="none" stroke="currentColor" stroke-width="3"/>'};
-// Reels: u = Link zum Reel (instagram.com/reel/...), t = Titel, i = Vorschaubild in reels/ (lokal gespeichert, kein Instagram-Embed)
-const IG="https://www.instagram.com/gretalouisacreates/";
-const R=[
-{u:IG+"reels/",t:"Reel folgt",i:""},
-{u:IG+"reels/",t:"Reel folgt",i:""},
-{u:IG+"reels/",t:"Reel folgt",i:""},
-{u:IG+"reels/",t:"Reel folgt",i:""},
-{u:IG+"reels/",t:"Reel folgt",i:""}];
 const F=[
 {q:"Brauche ich eine teure Nähmaschine?",a:"Nein. Für meine Schnitte reicht eine einfache Maschine mit Geradstich und Zickzackstich."},
 {q:"Wie drucke ich die Schnittmuster aus?",a:"Auf A4 in Originalgröße (100 %, nicht „an Seite anpassen“). Das Kontrollquadrat sollte genau 5 × 5 cm messen."},
 {q:"Ist die Nahtzugabe enthalten?",a:"Das steht bei jedem Schnitt in der Anleitung. Im Zweifel: frag mich einfach über das Formular."}];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const grid=document.getElementById('patterns');
-const render=f=>{grid.innerHTML=P.filter(p=>f==='alle'||p.c===f||(f==='Anfängerin'&&p.a)).map((p,i)=>`<article class="pc"><div class="th" style="color:var(--brown2)"><svg viewBox="0 0 120 100" aria-hidden="true">${S[p.s]}</svg></div><h3>${esc(p.n)}</h3><div class="tags"><span class="tag">${esc(p.c)}</span>${p.a?'<span class="tag">Anfängerfreundlich</span>':''}</div><p>${esc(p.d)}</p><button class="btn y" type="button" data-n="${esc(p.n)}">Kostenlos holen</button></article>`).join('')};
+const th=p=>p.i?`<div class="th" style="background-image:url('${esc(p.i)}')"></div>`:`<div class="th" style="color:var(--brown2)"><svg viewBox="0 0 120 100" aria-hidden="true">${S[p.s]}</svg></div>`;
+const render=f=>{grid.innerHTML=P.filter(p=>f==='alle'||p.c===f).map(p=>`<article class="pc" id="muster-${p.id}">${th(p)}<h3>${esc(p.n)}</h3><div class="tags"><span class="tag">${esc(p.c)}</span></div><p>${esc(p.d)}</p><a class="lk" href="${esc(p.r)}" target="_blank" rel="noopener">Reel auf Instagram ansehen</a><button class="btn y" type="button" data-n="${esc(p.n)}">Kostenlos holen</button></article>`).join('')};
 render('alle');
 document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));render(b.dataset.f)}));
 const rl=document.getElementById('reels');
-rl.innerHTML=R.map(r=>`<a class="reel" href="${esc(r.u)}" target="_blank" rel="noopener"><div class="rt"${r.i?` style="background-image:url('${esc(r.i)}')"`:''}><span class="play" aria-hidden="true"></span><span class="ig">Auf Instagram ansehen</span></div><h3>${esc(r.t)}</h3></a>`).join('')+`<a class="reel more" href="${IG}reels/" target="_blank" rel="noopener"><div class="rt"><span>Alle Reels auf Instagram</span></div><h3>@gretalouisacreates</h3></a>`;
+const reel=p=>`<a class="reel" href="${esc(p.r)}" target="_blank" rel="noopener"><div class="rt"${p.i?` style="background-image:url('${esc(p.i)}')"`:''}><span class="play" aria-hidden="true"></span><span class="ig">Auf Instagram ansehen</span></div><h3>${esc(p.n)}</h3></a>`;
+rl.innerHTML=P.map(reel).join('')+`<a class="reel more" href="${IG}reels/" target="_blank" rel="noopener"><div class="rt"><span>Alle Reels auf Instagram</span></div><h3>@gretalouisacreates</h3></a>`;
+const today=new Date().toISOString().slice(0,10);
+const fmt=d=>new Date(d+'T12:00:00').toLocaleDateString('de-DE',{day:'numeric',month:'long'});
+document.getElementById('doors').innerHTML=A.map((t,i)=>{const p=P.find(x=>x.id===t.p);
+if(p&&t.d<=today)return `<article class="door"><span class="num">${i+1}</span><span class="dt">${esc(t.l)} · ${fmt(t.d)}</span>${reel(p)}<a class="btn b" href="#muster-${p.id}">Zum Schnittmuster</a></article>`;
+return `<article class="door locked"><div><span class="num">${i+1}</span><br><span class="dt">${esc(t.l)}</span></div><p>Dieses Türchen öffnet sich am ${fmt(t.d)}.</p><span class="lock">🔒 Noch geschlossen</span></article>`}).join('');
+document.getElementById('doors').addEventListener('click',e=>{const a=e.target.closest('a[href^="#muster-"]');if(!a)return;e.preventDefault();document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f==='alle'));render('alle');document.querySelector(a.getAttribute('href')).scrollIntoView()});
 const rp=document.getElementById('rprev'),rn=document.getElementById('rnext');
 const rupd=()=>{rp.disabled=rl.scrollLeft<4;rn.disabled=rl.scrollLeft+rl.clientWidth>=rl.scrollWidth-4};
 const rstep=d=>rl.scrollBy({left:d*rl.clientWidth*.85});
