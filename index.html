@@ -306,9 +306,11 @@ footer .wrap{flex-direction:column}
 <div class="wrap">
 <h2>Aktuelle <span class="serif">Specials</span></h2>
 <div id="giveaway"></div>
+<div id="adventbox" hidden>
 <h3 class="sub" id="advent">Mein Adventskalender</h3>
 <p class="lead">Vier Türchen für die vier Adventssonntage. Hinter jedem wartet ein neues Nähprojekt mit Reel und kostenlosem Schnittmuster.</p>
 <div class="doors" id="doors"></div>
+</div>
 </div>
 </section>
 
@@ -430,7 +432,7 @@ footer .wrap{flex-direction:column}
 // Schnittmuster: n = Name, c = Kategorie, d = Beschreibung, r = Reel, i = Reel-Titelbild (Slider, Adventskalender), pi = Produktbild für die Karte, dl = Download-Link
 const IG="https://www.instagram.com/gretalouisacreates/";
 const P=[
-{id:"schuerze",kw:"Schürze",pi:"img/p-schuerze.jpg",a:1,n:"Schürze",c:"Taschen & Accessoires",d:"Meine Schürze für Nähtisch und Küche. Tür 1 im Adventskalender.",r:"https://www.instagram.com/reel/Dgc7RETpVno/",dl:"https://drive.google.com/file/d/1hC4OZ1JEN9ILu_osWjwer_D0IOzKFBrf/view",s:"apron",i:"img/schuerze.jpg?v=2"},
+{id:"schuerze",kw:"Schürze",pi:"img/p-schuerze.jpg",a:1,n:"Schürze",c:"Taschen & Accessoires",d:"Meine Schürze für Nähtisch und Küche.",r:"https://www.instagram.com/reel/Dgc7RETpVno/",dl:"https://drive.google.com/file/d/1hC4OZ1JEN9ILu_osWjwer_D0IOzKFBrf/view",s:"apron",i:"img/schuerze.jpg?v=2"},
 {id:"baggy",kw:"baggy",pi:"img/p-baggy.jpg",a:1,n:"Baggy Jogginghose",c:"Kleidung",d:"Bequeme, weite Jogginghose für jeden Tag.",r:"https://www.instagram.com/reel/DeuIQFWOsn0/",s:"pants",i:"img/baggy.jpg?v=2"},
 {id:"herbstjacke",kw:"Herbst",pi:"img/p-herbstjacke.jpg",n:"Herbstjacke",c:"Kleidung",d:"Leichte Übergangsjacke für die kühlen Tage.",r:"https://www.instagram.com/reel/Df7h2X3uwtR/",s:"shirt",i:"img/herbstjacke.jpg?v=2"},
 {id:"halfzip",kw:"Half",pi:"img/p-halfzip.jpg",a:2,n:"Half Zip Pullover",c:"Kleidung",d:"Kuscheliger Pullover mit halbem Reißverschluss.",r:"https://www.instagram.com/reel/De66IPQu76a/",s:"shirt",i:"img/halfzip.jpg?v=2"},
@@ -439,6 +441,8 @@ const P=[
 {id:"yoga",kw:"Yoga",pi:"img/p-yoga.jpg",n:"Yoga-Bag",c:"Taschen & Accessoires",d:"Lange Tasche für deine Yogamatte.",r:"https://www.instagram.com/reel/DeKCe1sOczZ/",s:"yoga",i:"img/yoga.jpg?v=2"}];
 // Verlosung: leer lassen (G=null), solange keine läuft. r = Link zum Instagram-Post, i = Bild, e = Teilnahmeschluss (JJJJ-MM-TT)
 const G={t:"10.000 × Danke: Gewinne dein maßgeschneidertes Schnittmuster",d:"Ihr seid eine ganz besondere Näh-Community, und ich möchte euch etwas zurückgeben. Eine Person gewinnt ein kostenloses, maßangefertigtes Schnittmuster. Dein Traumteil besprechen wir vorher ganz genau im 1:1. So bist du dabei: Folge @gretalouisacreates auf Instagram und kommentiere unter dem Beitrag, welches Teil du dir wünschst.",r:"https://www.instagram.com/p/DgiCIUajpwB/",i:"img/verlosung.jpg",e:"2026-12-18",n:"Teilnahme bis 18. Dezember, 23:59 Uhr. Die Gewinnerin oder den Gewinner lose ich danach zufällig aus und schreibe sie oder ihn per DM an, und zwar nur von @gretalouisacreates. Ab 18 Jahren, Wohnsitz in Deutschland. Keine Barauszahlung. Keine Verbindung zu Instagram oder Meta."}; // Beispiel: {t:"Titel",d:"Was es zu gewinnen gibt und wie man mitmacht",r:"https://www.instagram.com/p/...",i:"",e:"2026-12-15"}
+// Adventskalender ein/aus: true = sichtbar
+const ADVENT=false;
 // Adventskalender: Datum der Adventssonntage, p = id des Schnittmusters (leer = noch geheim)
 const A=[{d:"2026-11-29",l:"1. Advent",p:"schuerze"},{d:"2026-12-06",l:"2. Advent",p:""},{d:"2026-12-13",l:"3. Advent",p:""},{d:"2026-12-20",l:"4. Advent",p:""}];
 const S={
@@ -468,6 +472,7 @@ if(p&&t.d<=today)return `<article class="door"><span class="num">${i+1}</span><s
 return `<article class="door locked"><div><span class="num">${i+1}</span><br><span class="dt">${esc(t.l)}</span></div><p>${t.d<=today?'Hier geht es ganz bald weiter.':`Dieses Türchen öffnet sich am ${fmt(t.d)}.`}</p><span class="lock">🔒 Noch geschlossen</span></article>`}).join('');
 document.getElementById('doors').addEventListener('click',e=>{const a=e.target.closest('a[href^="#muster-"]');if(!a)return;e.preventDefault();document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f==='alle'));render('alle');document.querySelector(a.getAttribute('href')).scrollIntoView()});
 if(G&&(!G.e||G.e>=today))document.getElementById('giveaway').innerHTML=`<article class="gw${G.i?'':' noimg'}">${G.i?`<a class="reel" href="${esc(G.r)}" target="_blank" rel="noopener"><div class="rt" style="background-image:url('${esc(G.i)}')"><span class="ig">Auf Instagram ansehen</span></div></a>`:''}<div><span class="bdg">Verlosung läuft</span><h3>${esc(G.t)}</h3><p>${esc(G.d)}</p>${G.n?`<p class="small">${esc(G.n)}</p>`:''}<a class="btn b" href="${esc(G.r)}" target="_blank" rel="noopener">Zum Beitrag auf Instagram</a></div></article>`;
+document.getElementById('adventbox').hidden=!ADVENT;
 const rp=document.getElementById('rprev'),rn=document.getElementById('rnext');
 const rupd=()=>{rp.disabled=rl.scrollLeft<4;rn.disabled=rl.scrollLeft+rl.clientWidth>=rl.scrollWidth-4};
 const rstep=d=>rl.scrollBy({left:d*rl.clientWidth*.85});
