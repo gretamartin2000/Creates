@@ -421,7 +421,7 @@ footer .wrap{flex-direction:column}
 // Schnittmuster: n = Name, c = Kategorie, d = Beschreibung, r = Reel, i = Bild (lokal, z. B. img/schuerze.jpg)
 const IG="https://www.instagram.com/gretalouisacreates/";
 const P=[
-{id:"schuerze",a:1,n:"Schürze",c:"Taschen & Accessoires",d:"Meine Schürze für Nähtisch und Küche. Tür 1 im Adventskalender.",r:"https://www.instagram.com/reel/Dgc7RETpVno/",s:"apron",i:"img/schuerze.jpg"},
+{id:"schuerze",a:1,n:"Schürze",c:"Taschen & Accessoires",d:"Meine Schürze für Nähtisch und Küche. Tür 1 im Adventskalender.",r:"https://www.instagram.com/reel/Dgc7RETpVno/",dl:"https://drive.google.com/file/d/1hC4OZ1JEN9ILu_osWjwer_D0IOzKFBrf/view",s:"apron",i:"img/schuerze.jpg"},
 {id:"baggy",a:1,n:"Baggy Jogginghose",c:"Kleidung",d:"Bequeme, weite Jogginghose für jeden Tag.",r:"https://www.instagram.com/reel/DeuIQFWOsn0/",s:"pants",i:"img/baggy.jpg"},
 {id:"herbstjacke",n:"Herbstjacke",c:"Kleidung",d:"Leichte Übergangsjacke für die kühlen Tage.",r:"https://www.instagram.com/reel/Df7h2X3uwtR/",s:"shirt",i:"img/herbstjacke.jpg"},
 {id:"halfzip",a:2,n:"Half Zip Pullover",c:"Kleidung",d:"Kuscheliger Pullover mit halbem Reißverschluss.",r:"https://www.instagram.com/reel/De66IPQu76a/",s:"shirt",i:"img/halfzip.jpg"},
@@ -446,7 +446,7 @@ const F=[
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const grid=document.getElementById('patterns');
 const th=p=>p.i?`<div class="th" style="background-image:url('${esc(p.i)}')"></div>`:`<div class="th" style="color:var(--brown2)"><svg viewBox="0 0 120 100" aria-hidden="true">${S[p.s]}</svg></div>`;
-const render=f=>{grid.innerHTML=P.filter(p=>f==='alle'||p.c===f||(f==='Anfängerin'&&p.a===1)).map(p=>`<article class="pc" id="muster-${p.id}">${th(p)}<h3>${esc(p.n)}</h3><div class="tags"><span class="tag">${esc(p.c)}</span>${p.a===1?'<span class="tag">Anfängerfreundlich</span>':p.a===2?'<span class="tag">Einfach, mit Reißverschluss</span>':''}</div><p>${esc(p.d)}</p><a class="lk" href="${esc(p.r)}" target="_blank" rel="noopener">Reel ansehen</a><button class="btn y" type="button" data-n="${esc(p.n)}">Kostenlos holen</button></article>`).join('')};
+const render=f=>{grid.innerHTML=P.filter(p=>f==='alle'||p.c===f||(f==='Anfängerin'&&p.a===1)).map(p=>`<article class="pc" id="muster-${p.id}">${th(p)}<h3>${esc(p.n)}</h3><div class="tags"><span class="tag">${esc(p.c)}</span>${p.a===1?'<span class="tag">Anfängerfreundlich</span>':p.a===2?'<span class="tag">Einfach, mit Reißverschluss</span>':''}</div><p>${esc(p.d)}</p><a class="lk" href="${esc(p.r)}" target="_blank" rel="noopener">Reel ansehen</a>${p.dl?`<a class="btn b" href="${esc(p.dl)}" target="_blank" rel="noopener">Schnittmuster herunterladen</a>`:`<button class="btn y" type="button" data-n="${esc(p.n)}">Kostenlos holen</button>`}</article>`).join('')};
 render('alle');
 document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));render(b.dataset.f)}));
 const rl=document.getElementById('reels');
@@ -455,7 +455,7 @@ rl.innerHTML=P.map(reel).join('')+`<a class="reel more" href="${IG}reels/" targe
 const today=new Date().toISOString().slice(0,10);
 const fmt=d=>new Date(d+'T12:00:00').toLocaleDateString('de-DE',{day:'numeric',month:'long'});
 document.getElementById('doors').innerHTML=A.map((t,i)=>{const p=P.find(x=>x.id===t.p);
-if(p&&t.d<=today)return `<article class="door"><span class="num">${i+1}</span><span class="dt">${esc(t.l)} · ${fmt(t.d)}</span>${reel(p)}<a class="btn b" href="#muster-${p.id}">Zum Schnittmuster</a></article>`;
+if(p&&t.d<=today)return `<article class="door"><span class="num">${i+1}</span><span class="dt">${esc(t.l)} · ${fmt(t.d)}</span>${reel(p)}${p.dl?`<a class="btn b" href="${esc(p.dl)}" target="_blank" rel="noopener">Schnittmuster herunterladen</a>`:`<a class="btn b" href="#muster-${p.id}">Zum Schnittmuster</a>`}</article>`;
 return `<article class="door locked"><div><span class="num">${i+1}</span><br><span class="dt">${esc(t.l)}</span></div><p>${t.d<=today?'Hier geht es ganz bald weiter.':`Dieses Türchen öffnet sich am ${fmt(t.d)}.`}</p><span class="lock">🔒 Noch geschlossen</span></article>`}).join('');
 document.getElementById('doors').addEventListener('click',e=>{const a=e.target.closest('a[href^="#muster-"]');if(!a)return;e.preventDefault();document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f==='alle'));render('alle');document.querySelector(a.getAttribute('href')).scrollIntoView()});
 if(G&&(!G.e||G.e>=today))document.getElementById('giveaway').innerHTML=`<article class="gw${G.i?'':' noimg'}">${G.i?`<a class="reel" href="${esc(G.r)}" target="_blank" rel="noopener"><div class="rt" style="background-image:url('${esc(G.i)}')"><span class="ig">Auf Instagram ansehen</span></div></a>`:''}<div><span class="bdg">Verlosung läuft</span><h3>${esc(G.t)}</h3><p>${esc(G.d)}</p>${G.n?`<p class="small">${esc(G.n)}</p>`:''}<a class="btn b" href="${esc(G.r)}" target="_blank" rel="noopener">Zum Beitrag auf Instagram</a></div></article>`;
