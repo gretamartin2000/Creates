@@ -418,7 +418,7 @@ footer .wrap{flex-direction:column}
 
 <script>
 {
-// Schnittmuster: n = Name, c = Kategorie, d = Beschreibung, r = Reel, i = Bild (lokal, z. B. img/schuerze.jpg)
+// Schnittmuster: n = Name, c = Kategorie, d = Beschreibung, r = Reel, i = Reel-Titelbild (Slider, Adventskalender), pi = Produktbild für die Karte, dl = Download-Link
 const IG="https://www.instagram.com/gretalouisacreates/";
 const P=[
 {id:"schuerze",a:1,n:"Schürze",c:"Taschen & Accessoires",d:"Meine Schürze für Nähtisch und Küche. Tür 1 im Adventskalender.",r:"https://www.instagram.com/reel/Dgc7RETpVno/",dl:"https://drive.google.com/file/d/1hC4OZ1JEN9ILu_osWjwer_D0IOzKFBrf/view",s:"apron",i:"img/schuerze.jpg"},
@@ -445,7 +445,7 @@ const F=[
 {q:"Ist die Nahtzugabe enthalten?",a:"Das steht bei jedem Schnitt in der Anleitung. Im Zweifel: frag mich einfach über das Formular."}];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const grid=document.getElementById('patterns');
-const th=p=>p.i?`<div class="th" style="background-image:url('${esc(p.i)}')"></div>`:`<div class="th" style="color:var(--brown2)"><svg viewBox="0 0 120 100" aria-hidden="true">${S[p.s]}</svg></div>`;
+const th=p=>p.pi?`<div class="th" style="background-image:url('${esc(p.pi)}')"></div>`:`<div class="th" style="color:var(--brown2)"><svg viewBox="0 0 120 100" aria-hidden="true">${S[p.s]}</svg></div>`;
 const render=f=>{grid.innerHTML=P.filter(p=>f==='alle'||p.c===f||(f==='Anfängerin'&&p.a===1)).map(p=>`<article class="pc" id="muster-${p.id}">${th(p)}<h3>${esc(p.n)}</h3><div class="tags"><span class="tag">${esc(p.c)}</span>${p.a===1?'<span class="tag">Anfängerfreundlich</span>':p.a===2?'<span class="tag">Einfach, mit Reißverschluss</span>':''}</div><p>${esc(p.d)}</p><a class="lk" href="${esc(p.r)}" target="_blank" rel="noopener">Reel ansehen</a>${p.dl?`<a class="btn b" href="${esc(p.dl)}" target="_blank" rel="noopener">Schnittmuster herunterladen</a>`:`<button class="btn y" type="button" data-n="${esc(p.n)}">Kostenlos holen</button>`}</article>`).join('')};
 render('alle');
 document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));render(b.dataset.f)}));
