@@ -179,6 +179,15 @@ footer ul{display:flex;gap:18px;list-style:none;margin:0;padding:0;flex-wrap:wra
 .dlg.open{display:grid}
 .box{background:var(--card);color:var(--ink);border-radius:20px;max-width:460px;width:100%;padding:26px;position:relative}
 .box form{padding:0;border:0;background:none;margin-top:16px}
+.nlbox{max-height:calc(100vh - 32px);overflow:auto}
+.nlintro{color:var(--soft);margin:10px 0 0;font-size:15px}
+#nlf fieldset{border:0;padding:0;margin:0}
+#nlf legend{font-size:14px;font-weight:600;margin-bottom:8px;padding:0}
+.nlpats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px}
+.nlpats label{font-weight:400;font-size:15px;display:flex;gap:8px;align-items:center}
+.nlpats input{width:18px;height:18px;flex:none;margin:0}
+.nlsmall{font-size:13px;color:var(--soft);margin:0}
+.nlerr{font-size:14px;color:#a33;margin:0}
 .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:var(--paper);color:var(--ink);font-size:22px;cursor:pointer}
 
 @media(max-width:820px){.hero .wrap,.two,.about .wrap{grid-template-columns:minmax(0,1fr)}.hero .txt{padding-bottom:0}.portrait{max-width:320px}}
@@ -428,18 +437,40 @@ footer .wrap{flex-direction:column}
 </div>
 </div>
 
+<div class="dlg" id="nl" role="dialog" aria-modal="true" aria-labelledby="nlt">
+<div class="box nlbox">
+<button class="x" type="button" aria-label="Schließen">×</button>
+<div id="nlform">
+<h3 id="nlt">Schnittmuster kostenlos erhalten</h3>
+<p class="nlintro">Wähle deine Schnittmuster aus und trag deine E-Mail ein. Du bekommst jedes Muster per Mail und bist ab dann in meinem Newsletter: neue Schnittmuster, News und früher Zugang zu neuen Angeboten.</p>
+<form id="nlf" novalidate>
+<fieldset><legend>Welche Schnittmuster möchtest du?</legend><div id="nlpats" class="nlpats"></div></fieldset>
+<label>Deine E-Mail<input type="email" name="email" autocomplete="email" required></label>
+<label class="chk"><input type="checkbox" name="privat" required><span>Ich nutze die Schnittmuster nur für private Zwecke.</span></label>
+<p class="nlsmall">Nach dem Absenden bekommst du eine Mail, in der du deine Anmeldung bestätigst. Abmelden kannst du dich jederzeit über den Link in jeder Mail. Mehr dazu in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
+<button class="btn b" type="submit" id="nlsend" disabled>Absenden</button>
+<p id="nlerr" class="nlerr" hidden>Das hat leider nicht geklappt. Bitte versuch es gleich noch einmal oder schreib mir an kontakt@gretalouisacreates.com.</p>
+</form>
+</div>
+<div id="nlok" hidden>
+<h3>Fast geschafft!</h3>
+<p class="nlintro">Schau in dein Postfach. Wenn du neu dabei bist, bestätige bitte zuerst deine Anmeldung. Danach kommen deine Schnittmuster per Mail. Schau auch im Spam-Ordner nach.</p>
+</div>
+</div>
+</div>
+
 <script>
 {
 // Schnittmuster: n = Name, c = Kategorie, d = Beschreibung, r = Reel, i = Reel-Titelbild (Slider, Adventskalender), pi = Produktbild für die Karte, dl = Download-Link
 const IG="https://www.instagram.com/gretalouisacreates/";
 const P=[
-{id:"schuerze",kw:"Schürze",pi:"img/p-schuerze.jpg",a:1,n:"Schürze",c:"Taschen & Accessoires",d:"Meine Schürze für Nähtisch und Küche.",r:"https://www.instagram.com/reel/Dgc7RETpVno/",dl:"https://drive.google.com/file/d/1hC4OZ1JEN9ILu_osWjwer_D0IOzKFBrf/view",s:"apron",i:"img/schuerze.jpg?v=2"},
-{id:"baggy",kw:"baggy",pi:"img/p-baggy.jpg",a:1,n:"Baggy Jogginghose",c:"Kleidung",d:"Bequeme, weite Jogginghose für jeden Tag.",r:"https://www.instagram.com/reel/DeuIQFWOsn0/",s:"pants",i:"img/baggy.jpg?v=2"},
-{id:"herbstjacke",kw:"Herbst",pi:"img/p-herbstjacke.jpg",n:"Herbstjacke",c:"Kleidung",d:"Leichte Übergangsjacke für die kühlen Tage.",r:"https://www.instagram.com/reel/Df7h2X3uwtR/",s:"shirt",i:"img/herbstjacke.jpg?v=2"},
-{id:"halfzip",kw:"Half",pi:"img/p-halfzip.jpg",a:2,n:"Half Zip Pullover",c:"Kleidung",d:"Kuscheliger Pullover mit halbem Reißverschluss.",r:"https://www.instagram.com/reel/De66IPQu76a/",s:"shirt",i:"img/halfzip.jpg?v=2"},
-{id:"longsleeve",kw:"over",pi:"img/p-longsleeve.jpg",a:1,n:"Oversized Longsleeve",c:"Kleidung",d:"Lässiges Langarmshirt mit weitem Schnitt.",r:"https://www.instagram.com/reel/Dfr3gATJSYU/",s:"shirt",i:"img/longsleeve.jpg?v=2"},
-{id:"moon",kw:"moon",pi:"img/p-moon.jpg",a:2,n:"Moon Tasche",c:"Taschen & Accessoires",d:"Halbmond-Tasche für den Alltag.",r:"https://www.instagram.com/reel/DfXZz81JHEY/",s:"moon",i:"img/moon.jpg?v=2"},
-{id:"yoga",kw:"Yoga",pi:"img/p-yoga.jpg",n:"Yoga-Bag",c:"Taschen & Accessoires",d:"Lange Tasche für deine Yogamatte.",r:"https://www.instagram.com/reel/DeKCe1sOczZ/",s:"yoga",i:"img/yoga.jpg?v=2"}];
+{id:"schuerze",g:"206057014724396879",kw:"Schürze",pi:"img/p-schuerze.jpg",a:1,n:"Schürze",c:"Taschen & Accessoires",d:"Meine Schürze für Nähtisch und Küche.",r:"https://www.instagram.com/reel/Dgc7RETpVno/",dl:"https://drive.google.com/file/d/1hC4OZ1JEN9ILu_osWjwer_D0IOzKFBrf/view",s:"apron",i:"img/schuerze.jpg?v=2"},
+{id:"baggy",g:"206056959610193103",kw:"baggy",pi:"img/p-baggy.jpg",a:1,n:"Baggy Jogginghose",c:"Kleidung",d:"Bequeme, weite Jogginghose für jeden Tag.",r:"https://www.instagram.com/reel/DeuIQFWOsn0/",s:"pants",i:"img/baggy.jpg?v=2"},
+{id:"herbstjacke",g:"206057022430381379",kw:"Herbst",pi:"img/p-herbstjacke.jpg",n:"Herbstjacke",c:"Kleidung",d:"Leichte Übergangsjacke für die kühlen Tage.",r:"https://www.instagram.com/reel/Df7h2X3uwtR/",s:"shirt",i:"img/herbstjacke.jpg?v=2"},
+{id:"halfzip",g:"206057063467451684",kw:"Half",pi:"img/p-halfzip.jpg",a:2,n:"Half Zip Pullover",c:"Kleidung",d:"Kuscheliger Pullover mit halbem Reißverschluss.",r:"https://www.instagram.com/reel/De66IPQu76a/",s:"shirt",i:"img/halfzip.jpg?v=2"},
+{id:"longsleeve",g:"206057050927531402",kw:"over",pi:"img/p-longsleeve.jpg",a:1,n:"Oversized Longsleeve",c:"Kleidung",d:"Lässiges Langarmshirt mit weitem Schnitt.",r:"https://www.instagram.com/reel/Dfr3gATJSYU/",s:"shirt",i:"img/longsleeve.jpg?v=2"},
+{id:"moon",g:"206057083452261516",kw:"moon",pi:"img/p-moon.jpg",a:2,n:"Moon Tasche",c:"Taschen & Accessoires",d:"Halbmond-Tasche für den Alltag.",r:"https://www.instagram.com/reel/DfXZz81JHEY/",s:"moon",i:"img/moon.jpg?v=2"},
+{id:"yoga",g:"206057038707426622",kw:"Yoga",pi:"img/p-yoga.jpg",n:"Yoga-Bag",c:"Taschen & Accessoires",d:"Lange Tasche für deine Yogamatte.",r:"https://www.instagram.com/reel/DeKCe1sOczZ/",s:"yoga",i:"img/yoga.jpg?v=2"}];
 // Verlosung: leer lassen (G=null), solange keine läuft. r = Link zum Instagram-Post, i = Bild, e = Teilnahmeschluss (JJJJ-MM-TT)
 const G={t:"10.000 × Danke: Gewinne dein maßgeschneidertes Schnittmuster",d:"Ihr seid eine ganz besondere Näh-Community, und ich möchte euch etwas zurückgeben. Eine Person gewinnt ein kostenloses, maßangefertigtes Schnittmuster. Dein Traumteil besprechen wir vorher ganz genau im 1:1. So bist du dabei: Folge @gretalouisacreates auf Instagram und kommentiere unter dem Beitrag, welches Teil du dir wünschst.",r:"https://www.instagram.com/p/DgiCIUajpwB/",i:"img/verlosung.jpg",e:"2026-12-18",n:"Teilnahme bis 18. Dezember, 23:59 Uhr. Die Gewinnerin oder den Gewinner lose ich danach zufällig aus und schreibe sie oder ihn per DM an, und zwar nur von @gretalouisacreates. Ab 18 Jahren, Wohnsitz in Deutschland. Keine Barauszahlung. Keine Verbindung zu Instagram oder Meta."}; // Beispiel: {t:"Titel",d:"Was es zu gewinnen gibt und wie man mitmacht",r:"https://www.instagram.com/p/...",i:"",e:"2026-12-15"}
 // Adventskalender ein/aus: true = sichtbar
@@ -483,7 +514,22 @@ document.getElementById('faq').innerHTML=F.map(f=>`<details><summary>${esc(f.q)}
 const dlg=document.getElementById('dlg');
 let last=null;
 const close=()=>{dlg.classList.remove('open');last&&last.focus()};
-grid.addEventListener('click',e=>{const b=e.target.closest('button[data-n]');if(!b)return;last=b;const pp=P.find(x=>x.n===b.dataset.n);document.getElementById('dt').textContent=b.dataset.n;document.getElementById('dkw').textContent='„'+(pp.kw||'Muster')+'“';document.getElementById('dreel').href=pp.r;dlg.classList.add('open');dlg.querySelector('.x').focus()});
+// Newsletter-Formular (MailerLite) ein/aus
+const NL=false;
+const NL_URL='https://assets.mailerlite.com/jsonp/2848253/forms/206057152325879607/subscribe';
+const nl=document.getElementById('nl'),nlf=document.getElementById('nlf'),nls=document.getElementById('nlsend');
+document.getElementById('nlpats').innerHTML=P.filter(p=>p.g).map(p=>`<label><input type="checkbox" name="g" value="${p.g}" data-id="${p.id}">${esc(p.n)}</label>`).join('');
+const nlchk=()=>{nls.disabled=!(nlf.querySelector('input[name=g]:checked')&&nlf.email.checkValidity()&&nlf.email.value&&nlf.privat.checked)};
+nlf.addEventListener('input',nlchk);nlf.addEventListener('change',nlchk);
+const nlopen=(p,b)=>{last=b;nlf.reset();document.getElementById('nlform').hidden=false;document.getElementById('nlok').hidden=true;document.getElementById('nlerr').hidden=true;nlf.querySelectorAll('input[name=g]').forEach(x=>x.checked=x.dataset.id===p.id);nlchk();nl.classList.add('open');nl.querySelector('.x').focus()};
+const nlclose=()=>{nl.classList.remove('open');last&&last.focus()};
+nl.querySelector('.x').addEventListener('click',nlclose);nl.addEventListener('click',e=>{if(e.target===nl)nlclose()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nl.classList.contains('open'))nlclose()});
+nlf.addEventListener('submit',async e=>{e.preventDefault();if(nls.disabled)return;nls.disabled=true;
+const fd=new FormData();fd.append('fields[email]',nlf.email.value.trim());nlf.querySelectorAll('input[name=g]:checked').forEach(x=>fd.append('groups[]',x.value));fd.append('ml-submit','1');fd.append('anticsrf','true');
+try{const res=await fetch(NL_URL,{method:'POST',body:fd});const j=await res.json().catch(()=>({}));if(!res.ok||j.success===false)throw 0;document.getElementById('nlform').hidden=true;document.getElementById('nlok').hidden=false}
+catch(_){document.getElementById('nlerr').hidden=false;nls.disabled=false}});
+grid.addEventListener('click',e=>{const b=e.target.closest('button[data-n]');if(!b)return;if(NL){const pp=P.find(x=>x.n===b.dataset.n);if(pp.g){nlopen(pp,b);return}}last=b;const pp=P.find(x=>x.n===b.dataset.n);document.getElementById('dt').textContent=b.dataset.n;document.getElementById('dkw').textContent='„'+(pp.kw||'Muster')+'“';document.getElementById('dreel').href=pp.r;dlg.classList.add('open');dlg.querySelector('.x').focus()});
 dlg.querySelector('.x').addEventListener('click',close);
 dlg.addEventListener('click',e=>{if(e.target===dlg)close()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dlg.classList.contains('open'))close()});
