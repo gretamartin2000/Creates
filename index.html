@@ -126,6 +126,13 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:16px;paddi
 .pc .th{overflow:hidden;background-size:cover;background-position:center}
 .pc .lk{font-size:14px;font-weight:600}
 
+.advent h3.sub{font-size:clamp(22px,2.4vw,28px);margin-top:40px}
+.gw{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:center;margin-top:30px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.gw .bdg{display:inline-block;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.02em;background:light-dark(#fbf6dc,#3a3322);border:1px solid light-dark(#ece3b4,#57492c);border-radius:999px;padding:4px 12px}
+.gw h3{margin:10px 0 8px}.gw p{margin:0 0 14px;color:var(--soft)}
+.gw .small{font-size:13px}
+@media(max-width:620px){.gw{grid-template-columns:minmax(0,1fr)}.gw .reel{max-width:220px}}
+
 /* fragen */
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:34px;align-items:start}
 form{display:grid;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,28px)}
@@ -178,7 +185,7 @@ footer ul{display:flex;gap:18px;list-style:none;margin:0;padding:0;flex-wrap:wra
 <a class="logo" href="#top">greta<span>louisa</span>creates</a>
 <ul class="links">
 <li><a href="#ueber">Über mich</a></li>
-<li><a href="#advent">Weihnachten</a></li>
+<li><a href="#specials">Specials</a></li>
 <li><a href="#angebote">Angebote</a></li>
 <li><a href="#schnittmuster">Schnittmuster</a></li>
 <li><a href="#videos">Videos</a></li>
@@ -217,9 +224,11 @@ footer ul{display:flex;gap:18px;list-style:none;margin:0;padding:0;flex-wrap:wra
 </div>
 </section>
 
-<section class="band advent" id="advent">
+<section class="band advent" id="specials">
 <div class="wrap">
-<h2>Mein <span class="serif">Adventskalender</span></h2>
+<h2>Aktuelle <span class="serif">Specials</span></h2>
+<div id="giveaway"></div>
+<h3 class="sub" id="advent">Mein Adventskalender</h3>
 <p class="lead">Vier Türchen für die vier Adventssonntage. Hinter jedem wartet ein neues Nähprojekt mit Reel und kostenlosem Schnittmuster.</p>
 <div class="doors" id="doors"></div>
 </div>
@@ -347,6 +356,8 @@ const P=[
 {id:"longsleeve",a:1,n:"Oversized Longsleeve",c:"Kleidung",d:"Lässiges Langarmshirt mit weitem Schnitt.",r:"https://www.instagram.com/reel/Dfr3gATJSYU/",s:"shirt",i:""},
 {id:"moon",a:2,n:"Moon Tasche",c:"Taschen & Accessoires",d:"Halbmond-Tasche für den Alltag.",r:"https://www.instagram.com/reel/DfXZz81JHEY/",s:"moon",i:""},
 {id:"yoga",n:"Yoga-Bag",c:"Taschen & Accessoires",d:"Lange Tasche für deine Yogamatte.",r:"https://www.instagram.com/reel/DeKCe1sOczZ/",s:"yoga",i:""}];
+// Verlosung: leer lassen (G=null), solange keine läuft. r = Link zum Instagram-Post, i = Bild, e = Teilnahmeschluss (JJJJ-MM-TT)
+const G=null; // Beispiel: {t:"Titel",d:"Was es zu gewinnen gibt und wie man mitmacht",r:"https://www.instagram.com/p/...",i:"",e:"2026-12-15"}
 // Adventskalender: Datum der Adventssonntage, p = id des Schnittmusters (leer = noch geheim)
 const A=[{d:"2026-11-29",l:"1. Advent",p:"schuerze"},{d:"2026-12-06",l:"2. Advent",p:""},{d:"2026-12-13",l:"3. Advent",p:""},{d:"2026-12-20",l:"4. Advent",p:""}];
 const S={
@@ -375,6 +386,7 @@ document.getElementById('doors').innerHTML=A.map((t,i)=>{const p=P.find(x=>x.id=
 if(p&&t.d<=today)return `<article class="door"><span class="num">${i+1}</span><span class="dt">${esc(t.l)} · ${fmt(t.d)}</span>${reel(p)}<a class="btn b" href="#muster-${p.id}">Zum Schnittmuster</a></article>`;
 return `<article class="door locked"><div><span class="num">${i+1}</span><br><span class="dt">${esc(t.l)}</span></div><p>${t.d<=today?'Hier geht es ganz bald weiter.':`Dieses Türchen öffnet sich am ${fmt(t.d)}.`}</p><span class="lock">🔒 Noch geschlossen</span></article>`}).join('');
 document.getElementById('doors').addEventListener('click',e=>{const a=e.target.closest('a[href^="#muster-"]');if(!a)return;e.preventDefault();document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f==='alle'));render('alle');document.querySelector(a.getAttribute('href')).scrollIntoView()});
+if(G&&(!G.e||G.e>=today))document.getElementById('giveaway').innerHTML=`<article class="gw"><a class="reel" href="${esc(G.r)}" target="_blank" rel="noopener"><div class="rt"${G.i?` style="background-image:url('${esc(G.i)}')"`:''}><span class="play" aria-hidden="true"></span><span class="ig">Auf Instagram ansehen</span></div></a><div><span class="bdg">Verlosung läuft</span><h3>${esc(G.t)}</h3><p>${esc(G.d)}</p>${G.e?`<p class="small">Teilnahme bis ${fmt(G.e)}.</p>`:''}<a class="btn b" href="${esc(G.r)}" target="_blank" rel="noopener">Zum Beitrag auf Instagram</a></div></article>`;
 const rp=document.getElementById('rprev'),rn=document.getElementById('rnext');
 const rupd=()=>{rp.disabled=rl.scrollLeft<4;rn.disabled=rl.scrollLeft+rl.clientWidth>=rl.scrollWidth-4};
 const rstep=d=>rl.scrollBy({left:d*rl.clientWidth*.85});
