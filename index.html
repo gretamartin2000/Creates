@@ -88,13 +88,29 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:16px;paddi
 
 /* videos */
 .vid{background:var(--paper)}
-.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px;margin-top:34px}
-.vc{background:var(--card);border-radius:14px;overflow:hidden;border:1px solid var(--line)}
-.vc .ph{aspect-ratio:16/9;background:var(--paper);display:grid;place-items:center;position:relative}
-.vc .ph::after{content:"";width:58px;height:58px;border-radius:50%;background:var(--card);box-shadow:0 0 0 1px var(--line);clip-path:circle(50%)}
-.vc .ph::before{content:"";position:absolute;z-index:1;border-left:16px solid var(--brown);border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:5px}
-.vc div.t{padding:14px 18px 18px}
-.vc h3{font-size:18px}.vc p{margin:6px 0 0;font-size:14px;color:var(--soft)}
+
+/* banner + reels */
+.soon{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap;margin-top:30px;background:var(--card);border:1px solid var(--line);border-left:4px solid #c9a227;border-radius:14px;padding:22px 24px}
+.soon .bdg{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;background:light-dark(#fbf6dc,#3a3322);color:var(--ink);border:1px solid light-dark(#ece3b4,#57492c);border-radius:999px;padding:4px 12px}
+.soon h3{margin:10px 0 6px}.soon p{margin:0;color:var(--soft);max-width:62ch}
+.soon .btn{margin-left:auto;align-self:center}
+.rhead{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-top:48px;flex-wrap:wrap}
+.rhead p{margin:4px 0 0;color:var(--soft);font-size:15px}
+.rnav{display:flex;gap:8px}
+.rnav button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
+.rnav button:disabled{opacity:.35;cursor:default}
+.reels{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(170px,22vw,230px);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:20px 2px 12px;scrollbar-width:thin;overscroll-behavior-x:contain}
+.reel{scroll-snap-align:start;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:10px}
+.reel .rt{aspect-ratio:9/16;border-radius:14px;background:var(--card) center/cover no-repeat;border:1px solid var(--line);position:relative;overflow:hidden;display:grid;place-items:center}
+.reel .rt::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(transparent,rgba(30,20,14,.55))}
+.reel .play{width:54px;height:54px;border-radius:50%;background:rgba(251,250,247,.92);display:grid;place-items:center;z-index:1}
+.reel .play::before{content:"";border-left:15px solid var(--brown);border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px}
+.reel .ig{position:absolute;left:12px;bottom:10px;z-index:1;color:#fbfaf7;font-size:13px;font-weight:600}
+.reel h3{font-size:16px;line-height:1.25}
+.reel:hover .rt{border-color:var(--soft)}
+.reel.more .rt{background:var(--brown);border-color:var(--brown)}
+.reel.more .rt::after{display:none}
+.reel.more .rt span{color:#fbfaf7;font-weight:600;text-align:center;padding:16px;z-index:1}
 
 /* fragen */
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:34px;align-items:start}
@@ -192,7 +208,7 @@ footer ul{display:flex;gap:18px;list-style:none;margin:0;padding:0;flex-wrap:wra
 <p class="lead">Egal ob du gerade deine erste Naht setzt oder dein Traumteil endlich passend nähen willst: such dir aus, was zu dir passt.</p>
 <div class="offers">
 <article class="of"><span class="st">Kostenlos</span><h3>Schnittmuster</h3><p>Selbst entwickelte Schnitte mit Anleitung, besonders für Anfängerinnen. Einfach E-Mail eintragen und herunterladen.</p><a href="#schnittmuster">Zu den Schnittmustern</a></article>
-<article class="of"><span class="st">Kostenlos</span><h3>Videoanleitungen</h3><p>Ausführliche Videos, in denen ich jeden Schritt in Ruhe zeige. Auch für alle ohne Instagram.</p><a href="#videos">Zu den Videos</a></article>
+<article class="of"><span class="st">Bald verfügbar</span><h3>Videoanleitungen</h3><p>Ausführliche Videos, in denen ich jeden Schritt in Ruhe zeige. Der Bereich ist gerade in Vorbereitung.</p><a href="#videos">Zu den Videos</a></article>
 <article class="of"><span class="st">Auf Anfrage</span><h3>1:1 Design und Schnittmuster</h3><p>Du hast ein Traumteil im Kopf? Gemeinsam entwickeln wir das Design und ich erstelle dir das Schnittmuster nach deinen Maßen.</p><a href="mailto:kontakt@gretalouisacreates.com?subject=Anfrage%201%3A1%20Schnittmuster">Anfrage per E-Mail</a></article>
 <article class="of"><span class="st">Bald online</span><h3>Mini-Workshops</h3><p>Kurze digitale Workshops zu einzelnen Themen, zum Beispiel: Wie nähe ich einen Reißverschluss ein? Trag dich in den Newsletter ein, dann erfährst du als Erste vom Start.</p><a href="#schnittmuster">Zum Newsletter</a></article>
 </div>
@@ -217,8 +233,20 @@ footer ul{display:flex;gap:18px;list-style:none;margin:0;padding:0;flex-wrap:wra
 <section class="band vid" id="videos">
 <div class="wrap">
 <h2>Nähen im <span class="serif">Video</span></h2>
-<p class="lead">Für alle ohne Instagram: hier findest du meine Anleitungen und Reels in Ruhe zum Nachschauen.</p>
-<div class="vgrid" id="vids"></div>
+<p class="lead">Ausführliche Videoanleitungen, in denen ich dir jeden Schritt in Ruhe zeige, und meine Reels zum Nachschauen.</p>
+<div class="soon" role="status">
+<div>
+<span class="bdg">Noch nicht freigeschaltet</span>
+<h3>Videoanleitungen</h3>
+<p>Der Bereich für ausführliche Videoanleitungen ist gerade in Vorbereitung und bald verfügbar. Trag dich in den Newsletter ein, dann erfährst du als Erste vom Start.</p>
+</div>
+<a class="btn y" href="#schnittmuster">Zum Newsletter</a>
+</div>
+<div class="rhead">
+<div><h3>Reels</h3><p>Ein Klick öffnet das Reel bei Instagram, in der App oder im Browser.</p></div>
+<div class="rnav"><button type="button" id="rprev" aria-label="Vorherige Reels">‹</button><button type="button" id="rnext" aria-label="Nächste Reels">›</button></div>
+</div>
+<div class="reels" id="reels" tabindex="0" aria-label="Reels von gretalouisacreates"></div>
 </div>
 </section>
 
@@ -249,18 +277,19 @@ footer ul{display:flex;gap:18px;list-style:none;margin:0;padding:0;flex-wrap:wra
 <h2>Lass uns <span class="serif">zusammenarbeiten</span></h2>
 <div class="coop">
 <div>
-<p class="lead" style="margin-top:0">Meine Näh-Community ist klein, aber sehr aktiv: Sie fragt nach, näht nach und teilt ihre Ergebnisse. Wenn deine Marke zu Nähen, nachhaltiger Mode oder bewusstem Konsum passt, freue ich mich auf deine Nachricht.</p>
-<p style="color:var(--soft);margin-top:20px">Das kann ich mir zum Beispiel vorstellen:</p>
+<p class="lead" style="margin-top:0">Meine Community ist klein, aber außergewöhnlich engagiert: Sie stellt Fragen, näht Projekte nach und teilt ihre Ergebnisse. Für Marken aus den Bereichen Nähen, nachhaltige Mode und bewusster Konsum biete ich authentische Sichtbarkeit bei einer Zielgruppe, die selbst kreativ wird.</p>
+<p style="color:var(--soft);margin-top:20px">Mögliche Formen der Zusammenarbeit:</p>
 <ul>
-<li>Produkttests und ehrliche Erfahrungsberichte, zum Beispiel zu Nähmaschinen, Stoffen oder Zubehör</li>
+<li>Produkttests mit ehrlichen, ausführlichen Erfahrungsberichten, etwa zu Nähmaschinen, Stoffen oder Zubehör</li>
 <li>Gewinnspiele für meine Community</li>
-<li>Gemeinsame Schnittmuster oder Nähprojekte</li>
-<li>Reels, Carousels und Videoanleitungen mit deinem Produkt</li>
+<li>Gemeinsam entwickelte Schnittmuster und Nähprojekte</li>
+<li>Reels, Carousels und Videoanleitungen, in denen euer Produkt im Einsatz zu sehen ist</li>
 </ul>
+<p style="color:var(--soft);margin-top:20px">Ich arbeite nur mit Marken zusammen, hinter denen ich stehe, und kennzeichne jede Kooperation transparent als Werbung.</p>
 </div>
 <div class="mailbox">
 <h3>Anfragen per E-Mail</h3>
-<p style="margin-top:8px">Schreib mir kurz, wer ihr seid und was ihr euch vorstellt. Ich melde mich innerhalb weniger Tage.</p>
+<p style="margin-top:8px">Schreibt mir kurz, wer ihr seid, um welches Produkt es geht und was ihr euch vorstellt. Ich melde mich innerhalb weniger Werktage.</p>
 <a class="btn b" href="mailto:kontakt@gretalouisacreates.com?subject=Kooperationsanfrage">E-Mail schreiben</a>
 <p style="margin:14px 0 0;font-size:15px">kontakt@gretalouisacreates.com</p>
 </div>
@@ -302,10 +331,14 @@ tote:'<rect x="15" y="25" width="90" height="70" rx="3" fill="none" stroke="curr
 yoga:'<rect x="45" y="5" width="30" height="90" rx="12" fill="none" stroke="currentColor" stroke-width="3"/><path d="M50 18h20" stroke="currentColor" stroke-width="3"/>',
 pants:'<path d="M30 5h60l6 90h-26l-10-60-10 60H24z" fill="none" stroke="currentColor" stroke-width="3"/>',
 shirt:'<path d="M40 8l-28 16 10 18 10-6v58h56V36l10 6 10-18-28-16c-4 10-36 10-40 0z" fill="none" stroke="currentColor" stroke-width="3"/>'};
-const V=[
-{t:"Moon Tasche nähen",d:"Komplette Anleitung von Zuschnitt bis Rüschenträger."},
-{t:"Deine erste Naht",d:"Maschine einfädeln, gerade nähen, verriegeln."},
-{t:"Schnittmuster ausdrucken und kleben",d:"So setzt du die A4 Seiten richtig zusammen."}];
+// Reels: u = Link zum Reel (instagram.com/reel/...), t = Titel, i = Vorschaubild in reels/ (lokal gespeichert, kein Instagram-Embed)
+const IG="https://www.instagram.com/gretalouisacreates/";
+const R=[
+{u:IG+"reels/",t:"Reel folgt",i:""},
+{u:IG+"reels/",t:"Reel folgt",i:""},
+{u:IG+"reels/",t:"Reel folgt",i:""},
+{u:IG+"reels/",t:"Reel folgt",i:""},
+{u:IG+"reels/",t:"Reel folgt",i:""}];
 const F=[
 {q:"Brauche ich eine teure Nähmaschine?",a:"Nein. Für meine Schnitte reicht eine einfache Maschine mit Geradstich und Zickzackstich."},
 {q:"Wie drucke ich die Schnittmuster aus?",a:"Auf A4 in Originalgröße (100 %, nicht „an Seite anpassen“). Das Kontrollquadrat sollte genau 5 × 5 cm messen."},
@@ -315,7 +348,13 @@ const grid=document.getElementById('patterns');
 const render=f=>{grid.innerHTML=P.filter(p=>f==='alle'||p.c===f||(f==='Anfängerin'&&p.a)).map((p,i)=>`<article class="pc"><div class="th" style="color:var(--brown2)"><svg viewBox="0 0 120 100" aria-hidden="true">${S[p.s]}</svg></div><h3>${esc(p.n)}</h3><div class="tags"><span class="tag">${esc(p.c)}</span>${p.a?'<span class="tag">Anfängerfreundlich</span>':''}</div><p>${esc(p.d)}</p><button class="btn y" type="button" data-n="${esc(p.n)}">Kostenlos holen</button></article>`).join('')};
 render('alle');
 document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));render(b.dataset.f)}));
-document.getElementById('vids').innerHTML=V.map(v=>`<article class="vc"><div class="ph" aria-hidden="true"></div><div class="t"><h3>${esc(v.t)}</h3><p>${esc(v.d)}</p></div></article>`).join('');
+const rl=document.getElementById('reels');
+rl.innerHTML=R.map(r=>`<a class="reel" href="${esc(r.u)}" target="_blank" rel="noopener"><div class="rt"${r.i?` style="background-image:url('${esc(r.i)}')"`:''}><span class="play" aria-hidden="true"></span><span class="ig">Auf Instagram ansehen</span></div><h3>${esc(r.t)}</h3></a>`).join('')+`<a class="reel more" href="${IG}reels/" target="_blank" rel="noopener"><div class="rt"><span>Alle Reels auf Instagram</span></div><h3>@gretalouisacreates</h3></a>`;
+const rp=document.getElementById('rprev'),rn=document.getElementById('rnext');
+const rupd=()=>{rp.disabled=rl.scrollLeft<4;rn.disabled=rl.scrollLeft+rl.clientWidth>=rl.scrollWidth-4};
+const rstep=d=>rl.scrollBy({left:d*rl.clientWidth*.85});
+rp.addEventListener('click',()=>rstep(-1));rn.addEventListener('click',()=>rstep(1));
+rl.addEventListener('scroll',rupd,{passive:true});addEventListener('resize',rupd);rupd();
 document.getElementById('faq').innerHTML=F.map(f=>`<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('');
 const dlg=document.getElementById('dlg');
 let last=null;
