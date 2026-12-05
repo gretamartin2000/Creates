@@ -515,7 +515,7 @@ const dlg=document.getElementById('dlg');
 let last=null;
 const close=()=>{dlg.classList.remove('open');last&&last.focus()};
 // Newsletter-Formular (MailerLite) ein/aus
-const NL=false;
+const NL=true;
 const NL_URL='https://assets.mailerlite.com/jsonp/2848253/forms/206057152325879607/subscribe';
 const nl=document.getElementById('nl'),nlf=document.getElementById('nlf'),nls=document.getElementById('nlsend');
 document.getElementById('nlpats').innerHTML=P.filter(p=>p.g).map(p=>`<label><input type="checkbox" name="g" value="${p.g}" data-id="${p.id}">${esc(p.n)}</label>`).join('');
