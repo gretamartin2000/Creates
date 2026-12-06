@@ -123,6 +123,8 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:16px;paddi
 .door.locked p{margin:0;color:var(--soft);font-size:15px}
 .door .lock{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--soft)}
 .door .reel{max-width:240px}
+.dname{display:none}
+.dsoon{margin:0;font-size:14px;color:var(--soft)}
 .door .btn{align-self:flex-start;min-height:44px;padding:0 18px;font-size:15px}
 .pc .th{overflow:hidden;background-size:cover;background-position:center;aspect-ratio:4/5}
 .pc .lk{font-size:14px;font-weight:600}
@@ -240,6 +242,8 @@ nav{flex-wrap:nowrap;padding:10px 16px}
 .door:not(.locked) .btn{grid-column:2;grid-row:4;align-self:end;padding:0 14px}
 .door .num{font-size:40px}
 .door .ig{display:none}
+.door:not(.locked) .dsoon{grid-column:2;grid-row:4;align-self:end}
+.door:not(.locked) .dname{display:block;grid-column:2;font-size:17px;margin-top:4px}
 .door.locked{min-height:0;gap:10px}
 .door.locked p{font-size:12px;line-height:1.35}
 .door .lock{font-size:12px}
@@ -477,9 +481,9 @@ const P=[
 // Verlosung: leer lassen (G=null), solange keine läuft. r = Link zum Instagram-Post, i = Bild, e = Teilnahmeschluss (JJJJ-MM-TT)
 const G={t:"10.000 × Danke: Gewinne dein maßgeschneidertes Schnittmuster",d:"Ihr seid eine ganz besondere Näh-Community, und ich möchte euch etwas zurückgeben. Eine Person gewinnt ein kostenloses, maßangefertigtes Schnittmuster. Dein Traumteil besprechen wir vorher ganz genau im 1:1. So bist du dabei: Folge @gretalouisacreates auf Instagram und kommentiere unter dem Beitrag, welches Teil du dir wünschst.",r:"https://www.instagram.com/p/DgiCIUajpwB/",i:"img/verlosung.jpg",e:"2026-12-18",n:"Teilnahme bis 18. Dezember, 23:59 Uhr. Die Gewinnerin oder den Gewinner lose ich danach zufällig aus und schreibe sie oder ihn per DM an, und zwar nur von @gretalouisacreates. Ab 18 Jahren, Wohnsitz in Deutschland. Keine Barauszahlung. Keine Verbindung zu Instagram oder Meta."}; // Beispiel: {t:"Titel",d:"Was es zu gewinnen gibt und wie man mitmacht",r:"https://www.instagram.com/p/...",i:"",e:"2026-12-15"}
 // Adventskalender ein/aus: true = sichtbar
-const ADVENT=false;
+const ADVENT=true;
 // Adventskalender: Datum der Adventssonntage, p = id des Schnittmusters (leer = noch geheim)
-const A=[{d:"2026-11-29",l:"1. Advent",p:"schuerze"},{d:"2026-12-06",l:"2. Advent",p:""},{d:"2026-12-13",l:"3. Advent",p:""},{d:"2026-12-20",l:"4. Advent",p:""}];
+const A=[{d:"2026-11-29",l:"1. Advent",p:"schuerze"},{d:"2026-12-06",l:"2. Advent",p:"",x:{id:"kuechenhandschuhe",n:"Küchenhandschuhe",i:"img/kuechenhandschuhe.jpg",r:"",dl:""}},{d:"2026-12-13",l:"3. Advent",p:""},{d:"2026-12-20",l:"4. Advent",p:""}];
 const S={
 apron:'<path d="M42 8h36M42 8c0 14-6 22-6 22h48s-6-8-6-22M36 30l-12 6M84 30l12 6M36 30l-6 64h60l-6-64z" fill="none" stroke="currentColor" stroke-width="3"/>',
 moon:'<path d="M5 30 A55 55 0 0 0 115 30 A45 35 0 0 1 5 30Z" fill="none" stroke="currentColor" stroke-width="3"/>',
@@ -502,10 +506,12 @@ const reel=p=>`<a class="reel" href="${esc(p.r)}" target="_blank" rel="noopener"
 rl.innerHTML=P.map(reel).join('')+`<a class="reel more" href="${IG}reels/" target="_blank" rel="noopener"><div class="rt"><span>Alle Reels auf Instagram</span></div><h3>@gretalouisacreates</h3></a>`;
 const today=new Date().toISOString().slice(0,10);
 const fmt=d=>new Date(d+'T12:00:00').toLocaleDateString('de-DE',{day:'numeric',month:'long'});
-document.getElementById('doors').innerHTML=A.map((t,i)=>{const p=P.find(x=>x.id===t.p);
-if(p&&t.d<=today)return `<article class="door"><span class="num">${i+1}</span><span class="dt">${esc(t.l)} · ${fmt(t.d)}</span>${reel(p)}${p.dl?`<a class="btn b" href="${esc(p.dl)}" target="_blank" rel="noopener">Zum Schnittmuster</a>`:`<a class="btn b" href="#muster-${p.id}">Zum Schnittmuster</a>`}</article>`;
+const doorPic=p=>p.r?reel(p):`<div class="reel"><div class="rt"${p.i?` style="background-image:url('${esc(p.i)}')"`:''}></div><h3>${esc(p.n)}</h3></div>`;
+const doorBtn=(p,x)=>{if(!x&&NL&&p.g)return `<button class="btn b" type="button" data-door="${p.id}">Zum Schnittmuster</button>`;if(p.dl)return `<a class="btn b" href="${esc(p.dl)}" target="_blank" rel="noopener">${x?'Zur Anleitung':'Zum Schnittmuster'}</a>`;if(x)return `<p class="dsoon">Die Anleitung folgt in Kürze.</p>`;return `<a class="btn b" href="#muster-${p.id}">Zum Schnittmuster</a>`};
+document.getElementById('doors').innerHTML=A.map((t,i)=>{const p=P.find(x=>x.id===t.p)||t.x;
+if(p&&t.d<=today)return `<article class="door"><span class="num">${i+1}</span><span class="dt">${esc(t.l)} · ${fmt(t.d)}</span><h3 class="dname">${esc(p.n)}</h3>${doorPic(p)}${doorBtn(p,!!t.x&&p===t.x)}</article>`;
 return `<article class="door locked"><div><span class="num">${i+1}</span><br><span class="dt">${esc(t.l)}</span></div><p>${t.d<=today?'Hier geht es ganz bald weiter.':`Dieses Türchen öffnet sich am ${fmt(t.d)}.`}</p><span class="lock">🔒 Noch geschlossen</span></article>`}).join('');
-document.getElementById('doors').addEventListener('click',e=>{const a=e.target.closest('a[href^="#muster-"]');if(!a)return;e.preventDefault();document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f==='alle'));render('alle');document.querySelector(a.getAttribute('href')).scrollIntoView()});
+document.getElementById('doors').addEventListener('click',e=>{const d=e.target.closest('button[data-door]');if(d){nlopen(P.find(x=>x.id===d.dataset.door),d);return}const a=e.target.closest('a[href^="#muster-"]');if(!a)return;e.preventDefault();document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f==='alle'));render('alle');document.querySelector(a.getAttribute('href')).scrollIntoView()});
 if(G&&(!G.e||G.e>=today))document.getElementById('giveaway').innerHTML=`<article class="gw${G.i?'':' noimg'}">${G.i?`<a class="reel" href="${esc(G.r)}" target="_blank" rel="noopener"><div class="rt" style="background-image:url('${esc(G.i)}')"><span class="ig">Auf Instagram ansehen</span></div></a>`:''}<div><span class="bdg">Verlosung läuft</span><h3>${esc(G.t)}</h3><p>${esc(G.d)}</p>${G.n?`<p class="small">${esc(G.n)}</p>`:''}<a class="btn b" href="${esc(G.r)}" target="_blank" rel="noopener">Zum Beitrag auf Instagram</a></div></article>`;
 document.getElementById('adventbox').hidden=!ADVENT;
 const rp=document.getElementById('rprev'),rn=document.getElementById('rnext');
