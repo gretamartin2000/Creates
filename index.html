@@ -445,6 +445,7 @@ footer .wrap{flex-direction:column}
 <p class="nlintro">Wähle deine Schnittmuster aus und trag deine E-Mail ein. Du bekommst jedes Muster per Mail und bist ab dann in meinem Newsletter: neue Schnittmuster, News und früher Zugang zu neuen Angeboten.</p>
 <form id="nlf" novalidate>
 <fieldset><legend>Welche Schnittmuster möchtest du?</legend><div id="nlpats" class="nlpats"></div></fieldset>
+<label>Dein Vorname<input name="vorname" autocomplete="given-name"></label>
 <label>Deine E-Mail<input type="email" name="email" autocomplete="email" required></label>
 <label class="chk"><input type="checkbox" name="privat" required><span>Ich nutze die Schnittmuster nur für private Zwecke.</span></label>
 <p class="nlsmall">Nach dem Absenden bekommst du eine kurze Mail auf Englisch, in der du deine Anmeldung bestätigst. Abmelden kannst du dich jederzeit über den Link in jeder Mail. Mehr dazu in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
@@ -526,7 +527,7 @@ const nlclose=()=>{nl.classList.remove('open');last&&last.focus()};
 nl.querySelector('.x').addEventListener('click',nlclose);nl.addEventListener('click',e=>{if(e.target===nl)nlclose()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nl.classList.contains('open'))nlclose()});
 nlf.addEventListener('submit',async e=>{e.preventDefault();if(nls.disabled)return;nls.disabled=true;
-const fd=new FormData();fd.append('fields[email]',nlf.email.value.trim());nlf.querySelectorAll('input[name=g]:checked').forEach(x=>fd.append('groups[]',x.value));fd.append('ml-submit','1');fd.append('anticsrf','true');
+const fd=new FormData();fd.append('fields[email]',nlf.email.value.trim());if(nlf.vorname.value.trim())fd.append('fields[name]',nlf.vorname.value.trim());nlf.querySelectorAll('input[name=g]:checked').forEach(x=>fd.append('groups[]',x.value));fd.append('ml-submit','1');fd.append('anticsrf','true');
 try{const res=await fetch(NL_URL,{method:'POST',body:fd});const j=await res.json().catch(()=>({}));if(!res.ok||j.success===false)throw 0;document.getElementById('nlform').hidden=true;document.getElementById('nlok').hidden=false}
 catch(_){document.getElementById('nlerr').hidden=false;nls.disabled=false}});
 grid.addEventListener('click',e=>{const b=e.target.closest('button[data-n]');if(!b)return;if(NL){const pp=P.find(x=>x.n===b.dataset.n);if(pp.g){nlopen(pp,b);return}}last=b;const pp=P.find(x=>x.n===b.dataset.n);document.getElementById('dt').textContent=b.dataset.n;document.getElementById('dkw').textContent='„'+(pp.kw||'Muster')+'“';document.getElementById('dreel').href=pp.r;dlg.classList.add('open');dlg.querySelector('.x').focus()});
