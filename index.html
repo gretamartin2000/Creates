@@ -456,6 +456,8 @@ footer .wrap{flex-direction:column}
 <div id="nlok" hidden>
 <h3>Fast geschafft!</h3>
 <p class="nlintro">Schau in dein Postfach. Wenn du neu dabei bist, bekommst du zuerst eine kurze Bestätigungsmail auf Englisch („Confirmation email“). Klick darin auf den Button, danach kommen deine Schnittmuster per Mail. Schau auch im Spam-Ordner nach.</p>
+<p class="nlintro">Du kannst dieses Fenster jetzt schließen.</p>
+<button class="btn y" type="button" id="nlclose" style="margin-top:16px">Schließen</button>
 </div>
 </div>
 </div>
@@ -524,7 +526,7 @@ const nlchk=()=>{nls.disabled=!(nlf.querySelector('input[name=g]:checked')&&nlf.
 nlf.addEventListener('input',nlchk);nlf.addEventListener('change',nlchk);
 const nlopen=(p,b)=>{last=b;nlf.reset();document.getElementById('nlform').hidden=false;document.getElementById('nlok').hidden=true;document.getElementById('nlerr').hidden=true;nlf.querySelectorAll('input[name=g]').forEach(x=>x.checked=x.dataset.id===p.id);nlchk();nl.classList.add('open');nl.querySelector('.x').focus()};
 const nlclose=()=>{nl.classList.remove('open');last&&last.focus()};
-nl.querySelector('.x').addEventListener('click',nlclose);nl.addEventListener('click',e=>{if(e.target===nl)nlclose()});
+nl.querySelector('.x').addEventListener('click',nlclose);document.getElementById('nlclose').addEventListener('click',nlclose);nl.addEventListener('click',e=>{if(e.target===nl)nlclose()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nl.classList.contains('open'))nlclose()});
 nlf.addEventListener('submit',async e=>{e.preventDefault();if(nls.disabled)return;nls.disabled=true;
 const fd=new FormData();fd.append('fields[email]',nlf.email.value.trim());if(nlf.vorname.value.trim())fd.append('fields[name]',nlf.vorname.value.trim());nlf.querySelectorAll('input[name=g]:checked').forEach(x=>fd.append('groups[]',x.value));fd.append('ml-submit','1');fd.append('anticsrf','true');
