@@ -448,6 +448,10 @@ footer .wrap{flex-direction:column}
 <div class="dlg" id="nl" role="dialog" aria-modal="true" aria-labelledby="nlt">
 <div class="box nlbox">
 <button class="x" type="button" aria-label="Schließen">×</button>
+<div id="nlpause" hidden>
+<h3>Kurze Wartungspause</h3>
+<p class="nlintro">Die Anmeldung für die kostenlosen Schnittmuster wird gerade überarbeitet und ist in Kürze wieder da. Schau gern bald nochmal vorbei!</p>
+</div>
 <div id="nlform">
 <h3 id="nlt">Schnittmuster kostenlos erhalten</h3>
 <p class="nlintro">Wähle deine Schnittmuster aus und trag deine E-Mail ein. Du bekommst jedes Muster per Mail und bist ab dann in meinem Newsletter: neue Schnittmuster, News und früher Zugang zu neuen Angeboten.</p>
@@ -483,6 +487,8 @@ footer .wrap{flex-direction:column}
 const IG="https://www.instagram.com/gretalouisacreates/";
 // Newsletter-Formular (MailerLite) ein/aus
 const NL=true;
+// Schnittmuster-Anmeldung kurz pausieren (Wartung): true = Hinweis statt Formular
+const NLPAUSE=true;
 const P=[
 {id:"schuerze",g:"206057014724396879",kw:"Schürze",pi:"img/p-schuerze.jpg",a:1,n:"Schürze",c:"Taschen & Accessoires",d:"Meine Schürze für Nähtisch und Küche.",r:"https://www.instagram.com/reel/Dgc7RETpVno/",dl:"https://drive.google.com/file/d/1hC4OZ1JEN9ILu_osWjwer_D0IOzKFBrf/view",s:"apron",i:"img/schuerze.jpg?v=2"},
 {id:"baggy",g:"206056959610193103",kw:"baggy",pi:"img/p-baggy.jpg",a:1,n:"Baggy Jogginghose",c:"Kleidung",d:"Bequeme, weite Jogginghose für jeden Tag.",r:"https://www.instagram.com/reel/DeuIQFWOsn0/",s:"pants",i:"img/baggy.jpg?v=2"},
@@ -541,7 +547,7 @@ const nl=document.getElementById('nl'),nlf=document.getElementById('nlf'),nls=do
 document.getElementById('nlpats').innerHTML=P.filter(p=>p.g).map(p=>`<label><input type="checkbox" name="g" value="${p.g}" data-id="${p.id}">${esc(p.n)}</label>`).join('');
 const nlchk=()=>{nls.disabled=!(nlf.querySelector('input[name=g]:checked')&&nlf.email.checkValidity()&&nlf.email.value&&nlf.privat.checked)};
 nlf.addEventListener('input',nlchk);nlf.addEventListener('change',nlchk);
-const nlopen=(p,b)=>{last=b;nlf.reset();document.getElementById('nlform').hidden=false;document.getElementById('nlok').hidden=true;document.getElementById('nlerr').hidden=true;nlf.querySelectorAll('input[name=g]').forEach(x=>x.checked=x.dataset.id===p.id);nlchk();nl.classList.add('open');nl.querySelector('.x').focus()};
+const nlopen=(p,b)=>{last=b;nlf.reset();document.getElementById('nlform').hidden=false;document.getElementById('nlok').hidden=true;document.getElementById('nlerr').hidden=true;nlf.querySelectorAll('input[name=g]').forEach(x=>x.checked=x.dataset.id===p.id);nlchk();document.getElementById('nlpause').hidden=!NLPAUSE;if(NLPAUSE)document.getElementById('nlform').hidden=true;nl.classList.add('open');nl.querySelector('.x').focus()};
 const nlclose=()=>{nl.classList.remove('open');last&&last.focus()};
 nl.querySelector('.x').addEventListener('click',nlclose);document.getElementById('nlclose').addEventListener('click',nlclose);nl.addEventListener('click',e=>{if(e.target===nl)nlclose()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nl.classList.contains('open'))nlclose()});
