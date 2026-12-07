@@ -556,11 +556,13 @@ const mb=document.querySelector('.menu'),ml=document.getElementById('links');
 const setm=o=>{ml.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'Menü schließen':'Menü öffnen')};
 mb.addEventListener('click',()=>setm(!ml.classList.contains('open')));
 ml.addEventListener('click',e=>{if(e.target.closest('a'))setm(false)});
+// Fragenformular: Zugangsschlüssel von web3forms.com (kostenlos)
+const W3KEY="";
 const qf=document.getElementById('qform');
 const qs=document.getElementById('qsend');const qchk=()=>{qs.disabled=![...qf.elements].filter(x=>x.required).every(x=>x.type==='checkbox'?x.checked:x.value.trim()!=='')||!qf.checkValidity()};qf.addEventListener('input',qchk);qf.addEventListener('change',qchk);qchk();
 qf.addEventListener('submit',async e=>{e.preventDefault();if(!qf.checkValidity()){qf.reportValidity();return}const d=new FormData(qf);const qok=document.getElementById('qok'),qerr=document.getElementById('qerr');qok.hidden=qerr.hidden=true;qs.disabled=true;qs.textContent='Wird gesendet…';
-const data={Name:d.get('name'),email:d.get('email'),Schnitt:d.get('schnitt')||'-',Frage:d.get('frage'),_subject:'Neue Frage über die Website: '+(d.get('schnitt')||'allgemein'),_template:'table',_captcha:'false'};
-try{const r=await fetch('https://formsubmit.co/ajax/kontakt@gretalouisacreates.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});const j=await r.json().catch(()=>({}));if(!r.ok||String(j.success)==='false'){console.warn('FormSubmit:',r.status,j.message||j);throw 0}qf.reset();qok.hidden=false}catch(_){qerr.hidden=false}qs.textContent='Absenden';qchk()});
+const data={access_key:W3KEY,subject:'Neue Frage über die Website: '+(d.get('schnitt')||'allgemein'),from_name:'gretalouisacreates.com',name:d.get('name'),email:d.get('email'),Schnitt:d.get('schnitt')||'-',Frage:d.get('frage'),botcheck:''};
+try{if(!W3KEY)throw 0;const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});const j=await r.json().catch(()=>({}));if(!r.ok||!j.success){console.warn('Web3Forms:',r.status,j.message||j);throw 0}qf.reset();qok.hidden=false}catch(_){qerr.hidden=false}qs.textContent='Absenden';qchk()});
 }
 </script>
 <script>
