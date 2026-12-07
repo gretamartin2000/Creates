@@ -560,7 +560,7 @@ ml.addEventListener('click',e=>{if(e.target.closest('a'))setm(false)});
 // Fragenformular: Zugangsschlüssel von web3forms.com (kostenlos)
 const W3KEY="3a6eb604-b37f-4cba-9b46-bb413e1eb0c6";
 // Fragenformular pausieren (Wartung): true = gesperrt mit Hinweis
-const QPAUSE=true;
+const QPAUSE=false;
 const qf=document.getElementById('qform');
 const qs=document.getElementById('qsend');const qchk=()=>{qs.disabled=![...qf.elements].filter(x=>x.required).every(x=>x.type==='checkbox'?x.checked:x.value.trim()!=='')||!qf.checkValidity()};qf.addEventListener('input',qchk);qf.addEventListener('change',qchk);qchk();
 if(QPAUSE){document.getElementById('qpause').hidden=false;[...qf.elements].forEach(x=>x.disabled=true);qf.style.opacity='.85'}
