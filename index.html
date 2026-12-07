@@ -382,6 +382,7 @@ footer .wrap{flex-direction:column}
 <p class="lead">Frag mich alles zu meinen Schnitten. Ich antworte dir persönlich, und häufige Fragen landen mit Antwort hier auf der Seite, damit alle etwas davon haben.</p>
 <div class="two">
 <form id="qform" novalidate>
+<div id="qpause" class="ok" hidden>Das Fragenformular wird gerade gewartet und ist in Kürze wieder da. Schau gern bald nochmal vorbei!</div>
 <label>Dein Name<input name="name" autocomplete="name" required></label>
 <label>E-Mail für meine Antwort<input name="email" type="email" autocomplete="email" required></label>
 <label>Zu welchem Schnitt?<input name="schnitt" placeholder="z. B. Moon Tasche" required></label>
@@ -558,8 +559,11 @@ mb.addEventListener('click',()=>setm(!ml.classList.contains('open')));
 ml.addEventListener('click',e=>{if(e.target.closest('a'))setm(false)});
 // Fragenformular: Zugangsschlüssel von web3forms.com (kostenlos)
 const W3KEY="3a6eb604-b37f-4cba-9b46-bb413e1eb0c6";
+// Fragenformular pausieren (Wartung): true = gesperrt mit Hinweis
+const QPAUSE=true;
 const qf=document.getElementById('qform');
 const qs=document.getElementById('qsend');const qchk=()=>{qs.disabled=![...qf.elements].filter(x=>x.required).every(x=>x.type==='checkbox'?x.checked:x.value.trim()!=='')||!qf.checkValidity()};qf.addEventListener('input',qchk);qf.addEventListener('change',qchk);qchk();
+if(QPAUSE){document.getElementById('qpause').hidden=false;[...qf.elements].forEach(x=>x.disabled=true);qf.style.opacity='.85'}
 qf.addEventListener('submit',async e=>{e.preventDefault();if(!qf.checkValidity()){qf.reportValidity();return}const d=new FormData(qf);const qok=document.getElementById('qok'),qerr=document.getElementById('qerr');qok.hidden=qerr.hidden=true;qs.disabled=true;qs.textContent='Wird gesendet…';
 const data={access_key:W3KEY,subject:'Neue Frage über die Website: '+(d.get('schnitt')||'allgemein'),from_name:'gretalouisacreates.com',name:d.get('name'),email:d.get('email'),Schnitt:d.get('schnitt')||'-',Frage:d.get('frage'),botcheck:''};
 try{if(!W3KEY)throw 0;const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});const j=await r.json().catch(()=>({}));if(!r.ok||!j.success){console.warn('Web3Forms:',r.status,j.message||j);throw 0}qf.reset();qok.hidden=false}catch(_){qerr.hidden=false}qs.textContent='Absenden';qchk()});
