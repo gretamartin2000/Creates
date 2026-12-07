@@ -388,7 +388,8 @@ footer .wrap{flex-direction:column}
 <label>Deine Frage<textarea name="frage" required></textarea></label>
 <label class="chk"><input type="checkbox" required><span>Ich bin einverstanden, dass meine Angaben zur Beantwortung verwendet werden (siehe <a href="datenschutz.html">Datenschutz</a>).</span></label>
 <button class="btn b" type="submit" id="qsend" disabled>Absenden</button>
-<div id="qok" class="ok" hidden>Dein Mailprogramm öffnet sich mit deiner Frage. Einfach abschicken! Falls nichts passiert, schreib direkt an kontakt@gretalouisacreates.com.</div>
+<div id="qok" class="ok" hidden>Danke für deine Frage! Sie ist bei mir angekommen und ich melde mich per E-Mail bei dir.</div>
+<p id="qerr" class="nlerr" hidden>Das hat leider nicht geklappt. Bitte versuch es gleich noch einmal oder schreib mir direkt an <a href="mailto:kontakt@gretalouisacreates.com">kontakt@gretalouisacreates.com</a>.</p>
 </form>
 <div>
 <div class="sewwrap"><img class="sewpic" src="img/naehen.jpg" width="1000" height="1510" alt="Greta an ihrer Nähmaschine" loading="lazy"><button class="knopf" type="button" id="knopf" aria-label="Ein versteckter Knopf"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="#FCFCC4" stroke="#4a3226" stroke-width="2"/><circle cx="16" cy="16" r="9.5" fill="none" stroke="#4a3226" stroke-width="1.2" opacity=".5"/><circle cx="12.5" cy="12.5" r="1.9" fill="#4a3226"/><circle cx="19.5" cy="12.5" r="1.9" fill="#4a3226"/><circle cx="12.5" cy="19.5" r="1.9" fill="#4a3226"/><circle cx="19.5" cy="19.5" r="1.9" fill="#4a3226"/></svg></button></div>
@@ -557,7 +558,9 @@ mb.addEventListener('click',()=>setm(!ml.classList.contains('open')));
 ml.addEventListener('click',e=>{if(e.target.closest('a'))setm(false)});
 const qf=document.getElementById('qform');
 const qs=document.getElementById('qsend');const qchk=()=>{qs.disabled=![...qf.elements].filter(x=>x.required).every(x=>x.type==='checkbox'?x.checked:x.value.trim()!=='')||!qf.checkValidity()};qf.addEventListener('input',qchk);qf.addEventListener('change',qchk);qchk();
-qf.addEventListener('submit',e=>{e.preventDefault();if(!qf.checkValidity()){qf.reportValidity();return}const d=new FormData(qf);const body=`Name: ${d.get('name')}\nE-Mail: ${d.get('email')}\nSchnitt: ${d.get('schnitt')}\n\n${d.get('frage')}`;location.href='mailto:kontakt@gretalouisacreates.com?subject='+encodeURIComponent('Frage zu '+(d.get('schnitt')||'einem Schnitt'))+'&body='+encodeURIComponent(body);document.getElementById('qok').hidden=false});
+qf.addEventListener('submit',async e=>{e.preventDefault();if(!qf.checkValidity()){qf.reportValidity();return}const d=new FormData(qf);const qok=document.getElementById('qok'),qerr=document.getElementById('qerr');qok.hidden=qerr.hidden=true;qs.disabled=true;qs.textContent='Wird gesendet…';
+const data={Name:d.get('name'),email:d.get('email'),Schnitt:d.get('schnitt')||'-',Frage:d.get('frage'),_subject:'Neue Frage über die Website: '+(d.get('schnitt')||'allgemein'),_template:'table',_captcha:'false'};
+try{const r=await fetch('https://formsubmit.co/ajax/kontakt@gretalouisacreates.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});const j=await r.json().catch(()=>({}));if(!r.ok||String(j.success)==='false')throw 0;qf.reset();qok.hidden=false}catch(_){qerr.hidden=false}qs.textContent='Absenden';qchk()});
 }
 </script>
 <script>
