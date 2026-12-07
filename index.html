@@ -560,7 +560,7 @@ const qf=document.getElementById('qform');
 const qs=document.getElementById('qsend');const qchk=()=>{qs.disabled=![...qf.elements].filter(x=>x.required).every(x=>x.type==='checkbox'?x.checked:x.value.trim()!=='')||!qf.checkValidity()};qf.addEventListener('input',qchk);qf.addEventListener('change',qchk);qchk();
 qf.addEventListener('submit',async e=>{e.preventDefault();if(!qf.checkValidity()){qf.reportValidity();return}const d=new FormData(qf);const qok=document.getElementById('qok'),qerr=document.getElementById('qerr');qok.hidden=qerr.hidden=true;qs.disabled=true;qs.textContent='Wird gesendet…';
 const data={Name:d.get('name'),email:d.get('email'),Schnitt:d.get('schnitt')||'-',Frage:d.get('frage'),_subject:'Neue Frage über die Website: '+(d.get('schnitt')||'allgemein'),_template:'table',_captcha:'false'};
-try{const r=await fetch('https://formsubmit.co/ajax/kontakt@gretalouisacreates.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});const j=await r.json().catch(()=>({}));if(!r.ok||String(j.success)==='false')throw 0;qf.reset();qok.hidden=false}catch(_){qerr.hidden=false}qs.textContent='Absenden';qchk()});
+try{const r=await fetch('https://formsubmit.co/ajax/kontakt@gretalouisacreates.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});const j=await r.json().catch(()=>({}));if(!r.ok||String(j.success)==='false'){console.warn('FormSubmit:',r.status,j.message||j);throw 0}qf.reset();qok.hidden=false}catch(_){qerr.hidden=false}qs.textContent='Absenden';qchk()});
 }
 </script>
 <script>
