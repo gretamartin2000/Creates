@@ -471,11 +471,7 @@ footer .wrap{flex-direction:column}
 <div class="dlg" id="egg" role="dialog" aria-modal="true" aria-labelledby="eggt">
 <div class="box">
 <button class="x" type="button" aria-label="Schließen">×</button>
-<h3 id="eggt" style="padding-right:40px">Du hast den Knopf gefunden!</h3>
-<p class="nlintro">Schön, dass du so genau hinschaust. Als kleines Geschenk bekommst du mein Schnittmuster <strong style="color:var(--ink)">NECK</strong> für ein Neckholder-Top. Verrat das Versteck gern nicht weiter, dann bleibt die Suche für alle spannend.</p>
-<label class="chk" style="margin-top:14px"><input type="checkbox" id="eggok"><span>Ich nutze das Schnittmuster nur für private Zwecke.</span></label>
-<button class="btn b" type="button" id="eggdl" disabled style="margin-top:16px">Zum Schnittmuster</button>
-<p style="margin:14px 0 0;font-size:15px;color:var(--soft)">Wie das Top genäht aussieht, siehst du in meinem <a href="https://www.instagram.com/reel/DgAMIs2paDg/" target="_blank" rel="noopener" style="color:var(--ink)">Reel auf Instagram</a>.</p>
+<div id="eggc"></div>
 </div>
 </div>
 
@@ -565,12 +561,10 @@ qf.addEventListener('submit',e=>{e.preventDefault();if(!qf.checkValidity()){qf.r
 }
 </script>
 <script>
-// Verstecktes Geschenk: Knopf auf dem Nähmaschinenfoto
-{const egg=document.getElementById('egg'),kn=document.getElementById('knopf'),ok=document.getElementById('eggok'),dl=document.getElementById('eggdl');const NECK="https://drive.google.com/file/d/1RnJvXLPltRFx-kBm1EznhMhywn4tbp1Y/view";
+// Überraschung hinter dem Knopf (Inhalt kodiert)
+{const egg=document.getElementById('egg'),kn=document.getElementById('knopf'),c=document.getElementById('eggc');const E="PGgzIGlkPSJlZ2d0IiBzdHlsZT0icGFkZGluZy1yaWdodDo0MHB4Ij5EdSBoYXN0IGRlbiBLbm9wZiBnZWZ1bmRlbiE8L2gzPgo8cCBjbGFzcz0ibmxpbnRybyI+U2Now7ZuLCBkYXNzIGR1IHNvIGdlbmF1IGhpbnNjaGF1c3QuIEFscyBrbGVpbmVzIEdlc2NoZW5rIGJla29tbXN0IGR1IG1laW4gU2Nobml0dG11c3RlciA8c3Ryb25nIHN0eWxlPSJjb2xvcjp2YXIoLS1pbmspIj5ORUNLPC9zdHJvbmc+IGbDvHIgZWluIE5lY2tob2xkZXItVG9wLiBWZXJyYXQgZGFzIFZlcnN0ZWNrIGdlcm4gbmljaHQgd2VpdGVyLCBkYW5uIGJsZWlidCBkaWUgU3VjaGUgZsO8ciBhbGxlIHNwYW5uZW5kLjwvcD4KPGxhYmVsIGNsYXNzPSJjaGsiIHN0eWxlPSJtYXJnaW4tdG9wOjE0cHgiPjxpbnB1dCB0eXBlPSJjaGVja2JveCIgaWQ9ImVnZ29rIj48c3Bhbj5JY2ggbnV0emUgZGFzIFNjaG5pdHRtdXN0ZXIgbnVyIGbDvHIgcHJpdmF0ZSBad2Vja2UuPC9zcGFuPjwvbGFiZWw+CjxidXR0b24gY2xhc3M9ImJ0biBiIiB0eXBlPSJidXR0b24iIGlkPSJlZ2dkbCIgZGF0YS11PSJhSFIwY0hNNkx5OWtjbWwyWlM1bmIyOW5iR1V1WTI5dEwyWnBiR1V2WkM4eFVtNUtkbGhNVUd4MFVrWjRMV3RDYlRGRmVtNW9UV2g1ZDI0MGRHSndNVmt2ZG1sbGR3PT0iIGRpc2FibGVkIHN0eWxlPSJtYXJnaW4tdG9wOjE2cHgiPlp1bSBTY2huaXR0bXVzdGVyPC9idXR0b24+CjxwIHN0eWxlPSJtYXJnaW46MTRweCAwIDA7Zm9udC1zaXplOjE1cHg7Y29sb3I6dmFyKC0tc29mdCkiPldpZSBkYXMgVG9wIGdlbsOkaHQgYXVzc2llaHQsIHNpZWhzdCBkdSBpbiBtZWluZW0gPGEgaHJlZj0iaHR0cHM6Ly93d3cuaW5zdGFncmFtLmNvbS9yZWVsL0RnQU1JczJwYURnLyIgdGFyZ2V0PSJfYmxhbmsiIHJlbD0ibm9vcGVuZXIiIHN0eWxlPSJjb2xvcjp2YXIoLS1pbmspIj5SZWVsIGF1ZiBJbnN0YWdyYW08L2E+LjwvcD4K";
 const eclose=()=>{egg.classList.remove('open');kn.focus()};
-kn.addEventListener('click',()=>{ok.checked=false;dl.disabled=true;egg.classList.add('open');egg.querySelector('.x').focus()});
-ok.addEventListener('change',()=>{dl.disabled=!ok.checked});
-dl.addEventListener('click',()=>{if(ok.checked)window.open(NECK,'_blank','noopener')});
+kn.addEventListener('click',()=>{c.innerHTML=new TextDecoder().decode(Uint8Array.from(atob(E),x=>x.charCodeAt(0)));const ok=c.querySelector('#eggok'),dl=c.querySelector('#eggdl');ok.addEventListener('change',()=>{dl.disabled=!ok.checked});dl.addEventListener('click',()=>{if(ok.checked)window.open(atob(dl.dataset.u),'_blank','noopener')});egg.classList.add('open');egg.querySelector('.x').focus()});
 egg.querySelector('.x').addEventListener('click',eclose);egg.addEventListener('click',e=>{if(e.target===egg)eclose()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&egg.classList.contains('open'))eclose()});}
 </script>
