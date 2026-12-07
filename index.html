@@ -161,6 +161,10 @@ details p{margin:0 0 16px;color:var(--soft)}
 .portrait{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:14px;background:var(--card)}
 .about p{color:var(--soft);max-width:58ch}
 .sewpic{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:center 40%;border-radius:14px;margin-bottom:28px}
+.sewwrap{position:relative}
+.knopf{position:absolute;right:14px;bottom:14px;width:30px;height:30px;padding:0;border:0;background:none;cursor:pointer;opacity:.85;transition:transform .3s,opacity .3s}
+.knopf:hover,.knopf:focus-visible{opacity:1;transform:rotate(90deg) scale(1.15)}
+.knopf svg{display:block;width:100%;height:100%;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
 
 .offers{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:34px}
 .of{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px}
@@ -387,7 +391,7 @@ footer .wrap{flex-direction:column}
 <div id="qok" class="ok" hidden>Dein Mailprogramm öffnet sich mit deiner Frage. Einfach abschicken! Falls nichts passiert, schreib direkt an kontakt@gretalouisacreates.com.</div>
 </form>
 <div>
-<img class="sewpic" src="img/naehen.jpg" width="1000" height="1510" alt="Greta an ihrer Nähmaschine" loading="lazy">
+<div class="sewwrap"><img class="sewpic" src="img/naehen.jpg" width="1000" height="1510" alt="Greta an ihrer Nähmaschine" loading="lazy"><button class="knopf" type="button" id="knopf" aria-label="Ein versteckter Knopf"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="#FCFCC4" stroke="#4a3226" stroke-width="2"/><circle cx="16" cy="16" r="9.5" fill="none" stroke="#4a3226" stroke-width="1.2" opacity=".5"/><circle cx="12.5" cy="12.5" r="1.9" fill="#4a3226"/><circle cx="19.5" cy="12.5" r="1.9" fill="#4a3226"/><circle cx="12.5" cy="19.5" r="1.9" fill="#4a3226"/><circle cx="19.5" cy="19.5" r="1.9" fill="#4a3226"/></svg></button></div>
 <h3>Häufige Fragen</h3>
 <div id="faq"></div>
 </div>
@@ -461,6 +465,16 @@ footer .wrap{flex-direction:column}
 <p class="nlintro">Du kannst dieses Fenster jetzt schließen.</p>
 <button class="btn y" type="button" id="nlclose" style="margin-top:16px">Schließen</button>
 </div>
+</div>
+</div>
+
+<div class="dlg" id="egg" role="dialog" aria-modal="true" aria-labelledby="eggt">
+<div class="box">
+<button class="x" type="button" aria-label="Schließen">×</button>
+<h3 id="eggt" style="padding-right:40px">Du hast den Knopf gefunden!</h3>
+<p class="nlintro">Schön, dass du so genau hinschaust. Als kleines Geschenk bekommst du mein Schnittmuster <strong style="color:var(--ink)">NECK</strong> für ein Neckholder-Top. Verrat das Versteck gern nicht weiter, dann bleibt die Suche für alle spannend.</p>
+<label class="chk" style="margin-top:14px"><input type="checkbox" id="eggok"><span>Ich nutze das Schnittmuster nur für private Zwecke.</span></label>
+<button class="btn b" type="button" id="eggdl" disabled style="margin-top:16px">Zum Schnittmuster</button>
 </div>
 </div>
 
@@ -548,6 +562,16 @@ const qf=document.getElementById('qform');
 const qs=document.getElementById('qsend');const qchk=()=>{qs.disabled=![...qf.elements].filter(x=>x.required).every(x=>x.type==='checkbox'?x.checked:x.value.trim()!=='')||!qf.checkValidity()};qf.addEventListener('input',qchk);qf.addEventListener('change',qchk);qchk();
 qf.addEventListener('submit',e=>{e.preventDefault();if(!qf.checkValidity()){qf.reportValidity();return}const d=new FormData(qf);const body=`Name: ${d.get('name')}\nE-Mail: ${d.get('email')}\nSchnitt: ${d.get('schnitt')}\n\n${d.get('frage')}`;location.href='mailto:kontakt@gretalouisacreates.com?subject='+encodeURIComponent('Frage zu '+(d.get('schnitt')||'einem Schnitt'))+'&body='+encodeURIComponent(body);document.getElementById('qok').hidden=false});
 }
+</script>
+<script>
+// Verstecktes Geschenk: Knopf auf dem Nähmaschinenfoto
+{const egg=document.getElementById('egg'),kn=document.getElementById('knopf'),ok=document.getElementById('eggok'),dl=document.getElementById('eggdl');const NECK="https://drive.google.com/file/d/1RnJvXLPltRFx-kBm1EznhMhywn4tbp1Y/view";
+const eclose=()=>{egg.classList.remove('open');kn.focus()};
+kn.addEventListener('click',()=>{ok.checked=false;dl.disabled=true;egg.classList.add('open');egg.querySelector('.x').focus()});
+ok.addEventListener('change',()=>{dl.disabled=!ok.checked});
+dl.addEventListener('click',()=>{if(ok.checked)window.open(NECK,'_blank','noopener')});
+egg.querySelector('.x').addEventListener('click',eclose);egg.addEventListener('click',e=>{if(e.target===egg)eclose()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&egg.classList.contains('open'))eclose()});}
 </script>
 </body>
 </html>
