@@ -492,6 +492,7 @@ const NL=true;
 // Schnittmuster-Anmeldung kurz pausieren (Wartung): true = Hinweis statt Formular
 const NLPAUSE=false;
 const P=[
+{id:"waermflasche",from:"2026-12-13T11:00",g:"",kw:"",pi:"img/p-waermflasche.jpg",n:"Wärmflaschenbezug",c:"Taschen & Accessoires",d:"Kuscheliger Bezug für deine Wärmflasche.",r:"",s:"apron",i:"img/waermflasche.jpg"},
 {id:"schuerze",g:"206057014724396879",kw:"Schürze",pi:"img/p-schuerze.jpg",a:1,n:"Schürze",c:"Taschen & Accessoires",d:"Meine Schürze für Nähtisch und Küche.",r:"https://www.instagram.com/reel/Dgc7RETpVno/",dl:"https://drive.google.com/file/d/1hC4OZ1JEN9ILu_osWjwer_D0IOzKFBrf/view",s:"apron",i:"img/schuerze.jpg?v=2"},
 {id:"baggy",g:"206056959610193103",kw:"baggy",pi:"img/p-baggy.jpg",a:1,n:"Baggy Jogginghose",c:"Kleidung",d:"Bequeme, weite Jogginghose für jeden Tag.",r:"https://www.instagram.com/reel/DeuIQFWOsn0/",s:"pants",i:"img/baggy.jpg?v=2"},
 {id:"herbstjacke",g:"206057022430381379",kw:"Herbst",pi:"img/p-herbstjacke.jpg",n:"Herbstjacke",c:"Kleidung",d:"Leichte Übergangsjacke für die kühlen Tage.",r:"https://www.instagram.com/reel/Df7h2X3uwtR/",s:"shirt",i:"img/herbstjacke.jpg?v=2"},
@@ -499,12 +500,14 @@ const P=[
 {id:"longsleeve",g:"206057050927531402",kw:"over",pi:"img/p-longsleeve.jpg",a:1,n:"Oversized Longsleeve",c:"Kleidung",d:"Lässiges Langarmshirt mit weitem Schnitt.",r:"https://www.instagram.com/reel/Dfr3gATJSYU/",s:"shirt",i:"img/longsleeve.jpg?v=2"},
 {id:"moon",g:"206057083452261516",kw:"moon",pi:"img/p-moon.jpg",a:2,n:"Moon Tasche",c:"Taschen & Accessoires",d:"Halbmond-Tasche für den Alltag.",r:"https://www.instagram.com/reel/DfXZz81JHEY/",s:"moon",i:"img/moon.jpg?v=2"},
 {id:"yoga",g:"206057038707426622",kw:"Yoga",pi:"img/p-yoga.jpg",n:"Yoga-Bag",c:"Taschen & Accessoires",d:"Lange Tasche für deine Yogamatte.",r:"https://www.instagram.com/reel/DeKCe1sOczZ/",s:"yoga",i:"img/yoga.jpg?v=2"}];
+// Muster mit from (JJJJ-MM-TTTHH:MM, deutsche Zeit) erscheinen erst ab diesem Zeitpunkt
+for(let i=P.length-1;i>=0;i--)if(P[i].from&&Date.now()<new Date(P[i].from+":00+01:00").getTime())P.splice(i,1);
 // Verlosung: leer lassen (G=null), solange keine läuft. r = Link zum Instagram-Post, i = Bild, e = Teilnahmeschluss (JJJJ-MM-TT)
 const G={t:"10.000 × Danke: Gewinne dein maßgeschneidertes Schnittmuster",d:"Ihr seid eine ganz besondere Näh-Community, und ich möchte euch etwas zurückgeben. Eine Person gewinnt ein kostenloses, maßangefertigtes Schnittmuster. Dein Traumteil besprechen wir vorher ganz genau im 1:1. So bist du dabei: Folge @gretalouisacreates auf Instagram und kommentiere unter dem Beitrag, welches Teil du dir wünschst.",r:"https://www.instagram.com/p/DgiCIUajpwB/",i:"img/verlosung.jpg",e:"2026-12-18",n:"Teilnahme bis 18. Dezember, 23:59 Uhr. Die Gewinnerin oder den Gewinner lose ich danach zufällig aus und schreibe sie oder ihn per DM an, und zwar nur von @gretalouisacreates. Ab 18 Jahren, Wohnsitz in Deutschland. Keine Barauszahlung. Keine Verbindung zu Instagram oder Meta."}; // Beispiel: {t:"Titel",d:"Was es zu gewinnen gibt und wie man mitmacht",r:"https://www.instagram.com/p/...",i:"",e:"2026-12-15"}
 // Adventskalender ein/aus: true = sichtbar
 const ADVENT=true;
 // Adventskalender: Datum der Adventssonntage, p = id des Schnittmusters (leer = noch geheim)
-const A=[{d:"2026-11-29",l:"1. Advent",p:"schuerze"},{d:"2026-12-06",l:"2. Advent",p:"",x:{id:"kuechenhandschuhe",n:"Küchenhandschuhe",i:"img/kuechenhandschuhe.jpg",r:"https://www.instagram.com/reel/DgnMOqiOP_X/",dl:"https://drive.google.com/file/d/1Y3QpsFoi_ZMrvT0YWQDZZTuyWW2wFK7_/view"}},{d:"2026-12-13",l:"3. Advent",p:""},{d:"2026-12-20",l:"4. Advent",p:""}];
+const A=[{d:"2026-11-29",l:"1. Advent",p:"schuerze"},{d:"2026-12-06",l:"2. Advent",p:"",x:{id:"kuechenhandschuhe",n:"Küchenhandschuhe",i:"img/kuechenhandschuhe.jpg",r:"https://www.instagram.com/reel/DgnMOqiOP_X/",dl:"https://drive.google.com/file/d/1Y3QpsFoi_ZMrvT0YWQDZZTuyWW2wFK7_/view"}},{d:"2026-12-13",l:"3. Advent",p:"waermflasche"},{d:"2026-12-20",l:"4. Advent",p:""}];
 const S={
 apron:'<path d="M42 8h36M42 8c0 14-6 22-6 22h48s-6-8-6-22M36 30l-12 6M84 30l12 6M36 30l-6 64h60l-6-64z" fill="none" stroke="currentColor" stroke-width="3"/>',
 moon:'<path d="M5 30 A55 55 0 0 0 115 30 A45 35 0 0 1 5 30Z" fill="none" stroke="currentColor" stroke-width="3"/>',
@@ -519,12 +522,12 @@ const F=[
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const grid=document.getElementById('patterns');
 const th=p=>p.pi?`<div class="th" style="background-image:url('${esc(p.pi)}')"></div>`:`<div class="th" style="color:var(--brown2)"><svg viewBox="0 0 120 100" aria-hidden="true">${S[p.s]}</svg></div>`;
-const render=f=>{grid.innerHTML=P.filter(p=>f==='alle'||p.c===f||(f==='Anfängerin'&&p.a===1)).map(p=>`<article class="pc" id="muster-${p.id}">${th(p)}<h3>${esc(p.n)}</h3><div class="tags"><span class="tag">${esc(p.c)}</span>${p.a===1?'<span class="tag">Anfängerfreundlich</span>':p.a===2?'<span class="tag">Einfach, mit Reißverschluss</span>':''}</div><p>${esc(p.d)}</p><a class="lk" href="${esc(p.r)}" target="_blank" rel="noopener">Reel ansehen</a>${p.dl&&!NL?`<a class="btn b" href="${esc(p.dl)}" target="_blank" rel="noopener">Herunterladen</a>`:`<button class="btn y" type="button" data-n="${esc(p.n)}">Kostenlos holen</button>`}</article>`).join('')};
+const render=f=>{grid.innerHTML=P.filter(p=>f==='alle'||p.c===f||(f==='Anfängerin'&&p.a===1)).map(p=>`<article class="pc" id="muster-${p.id}">${th(p)}<h3>${esc(p.n)}</h3><div class="tags"><span class="tag">${esc(p.c)}</span>${p.a===1?'<span class="tag">Anfängerfreundlich</span>':p.a===2?'<span class="tag">Einfach, mit Reißverschluss</span>':''}</div><p>${esc(p.d)}</p>${p.r?`<a class="lk" href="${esc(p.r)}" target="_blank" rel="noopener">Reel ansehen</a>`:''}${NL&&!p.g&&!p.r?`<p class="dsoon">Download folgt in Kürze.</p>`:p.dl&&!NL?`<a class="btn b" href="${esc(p.dl)}" target="_blank" rel="noopener">Herunterladen</a>`:`<button class="btn y" type="button" data-n="${esc(p.n)}">Kostenlos holen</button>`}</article>`).join('')};
 render('alle');
 document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));render(b.dataset.f)}));
 const rl=document.getElementById('reels');
 const reel=p=>`<a class="reel" href="${esc(p.r)}" target="_blank" rel="noopener"><div class="rt"${p.i?` style="background-image:url('${esc(p.i)}')"`:''}><span class="play" aria-hidden="true"></span><span class="ig">Auf Instagram ansehen</span></div><h3>${esc(p.n)}</h3></a>`;
-rl.innerHTML=P.map(reel).join('')+`<a class="reel more" href="${IG}reels/" target="_blank" rel="noopener"><div class="rt"><span>Alle Reels auf Instagram</span></div><h3>@gretalouisacreates</h3></a>`;
+rl.innerHTML=P.filter(p=>p.r).map(reel).join('')+`<a class="reel more" href="${IG}reels/" target="_blank" rel="noopener"><div class="rt"><span>Alle Reels auf Instagram</span></div><h3>@gretalouisacreates</h3></a>`;
 const today=new Date().toISOString().slice(0,10);
 const fmt=d=>new Date(d+'T12:00:00').toLocaleDateString('de-DE',{day:'numeric',month:'long'});
 const doorPic=p=>p.r?reel(p):`<div class="reel"><div class="rt"${p.i?` style="background-image:url('${esc(p.i)}')"`:''}></div><h3>${esc(p.n)}</h3></div>`;
