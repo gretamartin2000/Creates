@@ -492,7 +492,7 @@ const NL=true;
 // Schnittmuster-Anmeldung kurz pausieren (Wartung): true = Hinweis statt Formular
 const NLPAUSE=false;
 const P=[
-{id:"muetze",from:"2026-12-17T17:00",g:"207100847757198970",kw:"",n:"Mütze",c:"Taschen & Accessoires",d:"Warme Mütze für die kalten Tage.",r:"",s:"moon"},
+{id:"muetze",dlfrom:"2026-12-17T17:00",g:"207100847757198970",kw:"",pi:"img/p-muetze.jpg",i:"img/muetze.jpg",n:"Mütze",c:"Taschen & Accessoires",d:"Warme Mütze für die kalten Tage.",r:"",s:"moon"},
 {id:"digicam",g:"206950707779078104",kw:"",pi:"img/p-digicam.jpg",n:"Digicam-Hülle",c:"Taschen & Accessoires",d:"Stoffhülle mit Schleife für deine Digicam.",r:"https://www.instagram.com/reel/Dg-b4A0pZiK/",s:"moon",i:"img/digicam.jpg"},
 {id:"waermflasche",from:"2026-12-13T11:00",g:"206683686885655610",kw:"",pi:"img/p-waermflasche.jpg",n:"Wärmflaschenbezug",c:"Taschen & Accessoires",d:"Kuscheliger Bezug für deine Wärmflasche.",r:"https://www.instagram.com/reel/Dg4mJHWpCmY/",s:"apron",i:"img/waermflasche.jpg"},
 {id:"schuerze",g:"206057014724396879",kw:"Schürze",pi:"img/p-schuerze.jpg",a:1,n:"Schürze",c:"Taschen & Accessoires",d:"Meine Schürze für Nähtisch und Küche.",r:"https://www.instagram.com/reel/Dgc7RETpVno/",dl:"https://drive.google.com/file/d/1hC4OZ1JEN9ILu_osWjwer_D0IOzKFBrf/view",s:"apron",i:"img/schuerze.jpg?v=2"},
@@ -504,6 +504,8 @@ const P=[
 {id:"yoga",g:"206057038707426622",kw:"Yoga",pi:"img/p-yoga.jpg",n:"Yoga-Bag",c:"Taschen & Accessoires",d:"Lange Tasche für deine Yogamatte.",r:"https://www.instagram.com/reel/DeKCe1sOczZ/",s:"yoga",i:"img/yoga.jpg?v=2"}];
 // Muster mit from (JJJJ-MM-TTTHH:MM, deutsche Zeit) erscheinen erst ab diesem Zeitpunkt
 for(let i=P.length-1;i>=0;i--)if(P[i].from&&Date.now()<new Date(P[i].from+":00+01:00").getTime())P.splice(i,1);
+// Muster mit dlfrom sind sichtbar, der Download startet aber erst ab diesem Zeitpunkt
+P.forEach(p=>{if(p.dlfrom&&Date.now()<new Date(p.dlfrom+":00+01:00").getTime()){p.soon="Download ab "+p.dlfrom.slice(11)+" Uhr";p.g=""}});
 // Verlosung: leer lassen (G=null), solange keine läuft. r = Link zum Instagram-Post, i = Bild, e = Teilnahmeschluss (JJJJ-MM-TT)
 const G={t:"10.000 × Danke: Gewinne dein maßgeschneidertes Schnittmuster",d:"Ihr seid eine ganz besondere Näh-Community, und ich möchte euch etwas zurückgeben. Eine Person gewinnt ein kostenloses, maßangefertigtes Schnittmuster. Dein Traumteil besprechen wir vorher ganz genau im 1:1. So bist du dabei: Folge @gretalouisacreates auf Instagram und kommentiere unter dem Beitrag, welches Teil du dir wünschst.",r:"https://www.instagram.com/p/DgiCIUajpwB/",i:"img/verlosung.jpg",e:"2026-12-18",n:"Teilnahme bis 18. Dezember, 23:59 Uhr. Die Gewinnerin oder den Gewinner lose ich danach zufällig aus und schreibe sie oder ihn per DM an, und zwar nur von @gretalouisacreates. Ab 18 Jahren, Wohnsitz in Deutschland. Keine Barauszahlung. Keine Verbindung zu Instagram oder Meta."}; // Beispiel: {t:"Titel",d:"Was es zu gewinnen gibt und wie man mitmacht",r:"https://www.instagram.com/p/...",i:"",e:"2026-12-15"}
 // Adventskalender ein/aus: true = sichtbar
@@ -524,7 +526,7 @@ const F=[
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const grid=document.getElementById('patterns');
 const th=p=>p.pi?`<div class="th" style="background-image:url('${esc(p.pi)}')"></div>`:`<div class="th" style="color:var(--brown2)"><svg viewBox="0 0 120 100" aria-hidden="true">${S[p.s]}</svg></div>`;
-const render=f=>{grid.innerHTML=P.filter(p=>f==='alle'||p.c===f||(f==='Anfängerin'&&p.a===1)).map(p=>`<article class="pc" id="muster-${p.id}">${th(p)}<h3>${esc(p.n)}</h3><div class="tags"><span class="tag">${esc(p.c)}</span>${p.a===1?'<span class="tag">Anfängerfreundlich</span>':p.a===2?'<span class="tag">Einfach, mit Reißverschluss</span>':''}</div><p>${esc(p.d)}</p>${p.r?`<a class="lk" href="${esc(p.r)}" target="_blank" rel="noopener">Reel ansehen</a>`:''}${NL&&!p.g?`<p class="dsoon">Download folgt in Kürze.</p>`:p.dl&&!NL?`<a class="btn b" href="${esc(p.dl)}" target="_blank" rel="noopener">Herunterladen</a>`:`<button class="btn y" type="button" data-n="${esc(p.n)}">Kostenlos holen</button>`}</article>`).join('')};
+const render=f=>{grid.innerHTML=P.filter(p=>f==='alle'||p.c===f||(f==='Anfängerin'&&p.a===1)).map(p=>`<article class="pc" id="muster-${p.id}">${th(p)}<h3>${esc(p.n)}</h3><div class="tags"><span class="tag">${esc(p.c)}</span>${p.a===1?'<span class="tag">Anfängerfreundlich</span>':p.a===2?'<span class="tag">Einfach, mit Reißverschluss</span>':''}</div><p>${esc(p.d)}</p>${p.r?`<a class="lk" href="${esc(p.r)}" target="_blank" rel="noopener">Reel ansehen</a>`:''}${NL&&!p.g?`<p class="dsoon">${esc(p.soon||"Download folgt in Kürze.")}</p>`:p.dl&&!NL?`<a class="btn b" href="${esc(p.dl)}" target="_blank" rel="noopener">Herunterladen</a>`:`<button class="btn y" type="button" data-n="${esc(p.n)}">Kostenlos holen</button>`}</article>`).join('')};
 render('alle');
 document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));render(b.dataset.f)}));
 const rl=document.getElementById('reels');
