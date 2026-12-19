@@ -338,7 +338,7 @@ footer .wrap{flex-direction:column}
 <div class="offers">
 <article class="of"><span class="st">Kostenlos</span><h3>Schnittmuster</h3><p>Selbst entwickelte Schnitte mit Anleitung, besonders für Anfängerinnen, zum kostenlosen Download.</p><a href="#schnittmuster">Zu den Schnittmustern</a></article>
 <article class="of"><span class="st">Bald verfügbar</span><h3>Videoanleitungen</h3><p>Ausführliche Videos, in denen ich jeden Schritt in Ruhe zeige. Der Bereich ist gerade in Vorbereitung.</p><a href="#videos">Zu den Videos</a></article>
-<article class="of"><span class="st">Auf Anfrage</span><h3>1:1 Design und Schnittmuster</h3><p>Du hast ein Traumteil im Kopf? Gemeinsam entwickeln wir das Design und ich erstelle dir das Schnittmuster nach deinen Maßen.</p><a href="mailto:kontakt@gretalouisacreates.com?subject=Anfrage%201%3A1%20Schnittmuster">Anfrage per E-Mail</a></article>
+<article class="of"><span class="st">Auf Anfrage</span><h3>1:1 Design und Schnittmuster</h3><p>Du hast ein Traumteil im Kopf? Gemeinsam entwickeln wir das Design und ich erstelle dir das Schnittmuster nach deinen Maßen. Füll dafür einfach das kurze Anfrageformular aus, je genauer du dein Traumteil beschreibst, desto besser kann ich dir antworten.</p><p><strong style="color:var(--ink)">Auch eine schöne Geschenkidee:</strong> Verschenk ein Schnittmuster, das ganz für eine liebe Person gemacht ist.</p><a href="#" id="ooopen">Zum Anfrageformular</a></article>
 <article class="of"><span class="st">Coming soon</span><h3>Mini-Workshops</h3><p>Kurze digitale Workshops zu einzelnen Themen, zum Beispiel: Wie nähe ich einen Reißverschluss ein? Die Workshops gibt es bald exklusiv in einem eigenen Bereich. Den Start kündige ich auf Instagram an.</p><a href="https://www.instagram.com/gretalouisacreates/" target="_blank" rel="noopener">Zu Instagram</a></article>
 </div>
 </div>
@@ -476,6 +476,30 @@ footer .wrap{flex-direction:column}
 </div>
 </div>
 
+<div class="dlg" id="oo" role="dialog" aria-modal="true" aria-labelledby="oot">
+<div class="box nlbox">
+<button class="x" type="button" aria-label="Schließen">×</button>
+<div id="ooform">
+<h3 id="oot">Anfrage: 1:1 Design und Schnittmuster</h3>
+<p class="nlintro">Erzähl mir von deinem Traumteil. Ich melde mich persönlich bei dir mit den nächsten Schritten und einem Preis.</p>
+<form id="oof" novalidate style="margin-top:14px">
+<label>Dein Name<input name="name" autocomplete="name" required></label>
+<label>Deine E-Mail<input type="email" name="email" autocomplete="email" required></label>
+<label>Für wen ist es?<select name="fuer" required style="font:16px 'Bricolage Grotesque',sans-serif;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)"><option value="">Bitte auswählen</option><option>Für mich</option><option>Als Geschenk</option></select></label>
+<label>Was möchtest du nähen?<textarea name="wunsch" required placeholder="z. B. eine weite Leinenhose mit Bundfalten, Stoff, Länge, was dir wichtig ist …"></textarea></label>
+<label>Wann brauchst du es? (optional)<input name="wann" placeholder="z. B. bis Ende Januar"></label>
+<label class="chk"><input type="checkbox" required><span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung meiner Anfrage verwendet werden (siehe <a href="datenschutz.html">Datenschutz</a>).</span></label>
+<button class="btn b" type="submit" id="oosend" disabled>Anfrage absenden</button>
+<p id="ooerr" class="nlerr" hidden>Das hat leider nicht geklappt. Bitte versuch es gleich noch einmal oder schreib mir an kontakt@gretalouisacreates.com.</p>
+</form>
+</div>
+<div id="oook" hidden>
+<h3>Danke für deine Anfrage!</h3>
+<p class="nlintro">Sie ist bei mir angekommen. Ich melde mich in den nächsten Tagen per E-Mail bei dir.</p>
+<button class="btn y" type="button" id="ooclose" style="margin-top:16px">Schließen</button>
+</div>
+</div>
+</div>
 <div class="dlg" id="egg" role="dialog" aria-modal="true" aria-labelledby="eggt">
 <div class="box">
 <button class="x" type="button" aria-label="Schließen">×</button>
@@ -582,6 +606,16 @@ if(QPAUSE){document.getElementById('qpause').hidden=false;[...qf.elements].forEa
 qf.addEventListener('submit',async e=>{e.preventDefault();if(!qf.checkValidity()){qf.reportValidity();return}const d=new FormData(qf);const qok=document.getElementById('qok'),qerr=document.getElementById('qerr');qok.hidden=qerr.hidden=true;qs.disabled=true;qs.textContent='Wird gesendet…';
 const data={access_key:W3KEY,subject:'Neue Frage über die Website: '+(d.get('schnitt')||'allgemein'),from_name:'gretalouisacreates.com',name:d.get('name'),email:d.get('email'),Schnitt:d.get('schnitt')||'-',Frage:d.get('frage'),botcheck:''};
 try{if(!W3KEY)throw 0;const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});const j=await r.json().catch(()=>({}));if(!r.ok||!j.success){console.warn('Web3Forms:',r.status,j.message||j);throw 0}qf.reset();qok.hidden=false}catch(_){qerr.hidden=false}qs.textContent='Absenden';qchk()});
+// 1:1-Anfrage (Web3Forms, gleicher Schlüssel wie Fragenformular)
+{const oo=document.getElementById('oo'),f=document.getElementById('oof'),sb=document.getElementById('oosend');let lastO=null;
+const chk=()=>{sb.disabled=![...f.elements].filter(x=>x.required).every(x=>x.type==='checkbox'?x.checked:x.value.trim()!=='')||!f.checkValidity()};f.addEventListener('input',chk);f.addEventListener('change',chk);
+const open=e=>{e.preventDefault();lastO=e.currentTarget;document.getElementById('ooform').hidden=false;document.getElementById('oook').hidden=true;document.getElementById('ooerr').hidden=true;chk();oo.classList.add('open');oo.querySelector('.x').focus()};
+const close=()=>{oo.classList.remove('open');lastO&&lastO.focus()};
+document.getElementById('ooopen').addEventListener('click',open);
+oo.querySelector('.x').addEventListener('click',close);document.getElementById('ooclose').addEventListener('click',close);oo.addEventListener('click',e=>{if(e.target===oo)close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&oo.classList.contains('open'))close()});
+f.addEventListener('submit',async e=>{e.preventDefault();if(!f.checkValidity()){f.reportValidity();return}const d=new FormData(f);sb.disabled=true;sb.textContent='Wird gesendet…';document.getElementById('ooerr').hidden=true;
+try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:W3KEY,subject:'Neue 1:1-Anfrage ('+d.get('fuer')+')',from_name:'gretalouisacreates.com',name:d.get('name'),email:d.get('email'),'Für wen':d.get('fuer'),Wunsch:d.get('wunsch'),'Wann':d.get('wann')||'-',botcheck:''})});const j=await r.json().catch(()=>({}));if(!r.ok||!j.success){console.warn('Web3Forms:',r.status,j.message||j);throw 0}f.reset();document.getElementById('ooform').hidden=true;document.getElementById('oook').hidden=false}catch(_){document.getElementById('ooerr').hidden=false}sb.textContent='Anfrage absenden';chk()});}
 }
 </script>
 <script>
