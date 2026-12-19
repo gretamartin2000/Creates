@@ -172,6 +172,7 @@ details p{margin:0 0 16px;color:var(--soft)}
 .of p{margin:0;color:var(--soft);font-size:15px;flex:1}
 .of .st{font-size:13px;font-weight:600;color:var(--acc)}
 .of a{font-size:15px;font-weight:600;color:var(--ink)}
+.of .gs{border-top:1px solid var(--line)}.of .gs summary{padding:12px 0;font-size:15px}.of .gs ol{margin:0 0 14px;padding-left:20px;color:var(--soft);font-size:15px}.of .gs li{margin:0 0 6px}
 .coop{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,4vw,56px);margin-top:28px;align-items:start}
 .coop ul{margin:0;padding-left:20px;color:var(--soft)}
 .coop li{margin-bottom:6px}
@@ -338,7 +339,14 @@ footer .wrap{flex-direction:column}
 <div class="offers">
 <article class="of"><span class="st">Kostenlos</span><h3>Schnittmuster</h3><p>Selbst entwickelte Schnitte mit Anleitung, besonders für Anfängerinnen, zum kostenlosen Download.</p><a href="#schnittmuster">Zu den Schnittmustern</a></article>
 <article class="of"><span class="st">Bald verfügbar</span><h3>Videoanleitungen</h3><p>Ausführliche Videos, in denen ich jeden Schritt in Ruhe zeige. Der Bereich ist gerade in Vorbereitung.</p><a href="#videos">Zu den Videos</a></article>
-<article class="of"><span class="st">Auf Anfrage</span><h3>1:1 Design und Schnittmuster</h3><p>Du hast ein Traumteil im Kopf? Gemeinsam entwickeln wir das Design und ich erstelle dir das Schnittmuster nach deinen Maßen. Füll dafür einfach das kurze Anfrageformular aus, je genauer du dein Traumteil beschreibst, desto besser kann ich dir antworten.</p><p><strong style="color:var(--ink)">Auch eine schöne Geschenkidee:</strong> Verschenk ein Schnittmuster, das ganz für eine liebe Person gemacht ist.</p><a href="#" id="ooopen">Zum Anfrageformular</a></article>
+<article class="of"><span class="st">Auf Anfrage</span><h3>1:1 Design und Schnittmuster</h3><p>Du hast ein Traumteil im Kopf? Gemeinsam entwickeln wir das Design und ich erstelle dir das Schnittmuster nach deinen Maßen. Füll dafür einfach das kurze Anfrageformular aus, je genauer du dein Traumteil beschreibst, desto besser kann ich dir antworten.</p><p><strong style="color:var(--ink)">Auch eine schöne Geschenkidee:</strong> Verschenk ein Schnittmuster, das ganz für eine liebe Person gemacht ist.</p>
+<details class="gs"><summary>So bekommst du einen Gutschein</summary><ol>
+<li>Füll das Anfrageformular aus und wähl „Als Geschenk“. Was genau es werden soll, darf noch offen bleiben.</li>
+<li>Ich melde mich per E-Mail mit dem Preis und den Zahlungsinfos. Du zahlst bequem per PayPal oder Überweisung.</li>
+<li>Sobald die Zahlung da ist, bekommst du den Gutschein als PDF zum Ausdrucken oder Weiterschicken.</li>
+<li>Die beschenkte Person schreibt mir mit ihrer Gutscheinnummer, und wir entwickeln gemeinsam ihr Traumteil.</li>
+</ol></details>
+<a href="#" id="ooopen">Zum Anfrageformular</a> <a href="#" id="oogift">Gutschein anfragen</a></article>
 <article class="of"><span class="st">Coming soon</span><h3>Mini-Workshops</h3><p>Kurze digitale Workshops zu einzelnen Themen, zum Beispiel: Wie nähe ich einen Reißverschluss ein? Die Workshops gibt es bald exklusiv in einem eigenen Bereich. Den Start kündige ich auf Instagram an.</p><a href="https://www.instagram.com/gretalouisacreates/" target="_blank" rel="noopener">Zu Instagram</a></article>
 </div>
 </div>
@@ -612,6 +620,8 @@ const chk=()=>{sb.disabled=![...f.elements].filter(x=>x.required).every(x=>x.typ
 const open=e=>{e.preventDefault();lastO=e.currentTarget;document.getElementById('ooform').hidden=false;document.getElementById('oook').hidden=true;document.getElementById('ooerr').hidden=true;chk();oo.classList.add('open');oo.querySelector('.x').focus()};
 const close=()=>{oo.classList.remove('open');lastO&&lastO.focus()};
 document.getElementById('ooopen').addEventListener('click',open);
+document.getElementById('oogift').addEventListener('click',e=>{open(e);f.fuer.value='Als Geschenk';gift();chk()});
+const W=f.wunsch,WP=W.placeholder,gift=()=>{const g=f.fuer.value==='Als Geschenk';W.placeholder=g?'Für wen ist der Gutschein, und hast du schon eine Idee? Darf auch offen bleiben, z. B. „Gutschein für meine Schwester, sie liebt Hosen“':WP};f.fuer.addEventListener('change',gift);
 oo.querySelector('.x').addEventListener('click',close);document.getElementById('ooclose').addEventListener('click',close);oo.addEventListener('click',e=>{if(e.target===oo)close()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&oo.classList.contains('open'))close()});
 f.addEventListener('submit',async e=>{e.preventDefault();if(!f.checkValidity()){f.reportValidity();return}const d=new FormData(f);sb.disabled=true;sb.textContent='Wird gesendet…';document.getElementById('ooerr').hidden=true;
