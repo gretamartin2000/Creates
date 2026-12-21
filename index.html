@@ -139,6 +139,7 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:16px;paddi
 @media(max-width:620px){.gw{grid-template-columns:minmax(0,1fr)}.gw .reel{max-width:220px}}
 
 /* fragen */
+.nlvt{margin:18px 0 0;padding-left:20px;color:var(--soft);display:grid;gap:8px}.nlvt strong{color:var(--ink)}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:34px;align-items:start}
 form{display:grid;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,28px)}
 label{font-size:14px;font-weight:600;display:grid;gap:6px}
@@ -203,8 +204,7 @@ footer ul{display:flex;gap:18px;list-style:none;margin:0;padding:0;flex-wrap:wra
 
 /* mobile */
 .menu{display:none}
-@media(max-width:820px){
-body{font-size:16px}
+@media(max-width:1280px){
 nav{flex-wrap:nowrap;padding:10px 16px}
 .menu{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:var(--paper);color:var(--ink);cursor:pointer}
 .menu span,.menu span::before,.menu span::after{display:block;width:18px;height:2px;background:currentColor;border-radius:2px;position:relative;transition:transform .2s}
@@ -216,6 +216,9 @@ nav{flex-wrap:nowrap;padding:10px 16px}
 .links{display:none;position:absolute;top:100%;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--line);flex-direction:column;padding:8px 12px 14px;gap:0;box-shadow:0 12px 24px rgba(46,33,25,.08)}
 .links.open{display:flex}
 .links a{padding:13px 12px;font-size:17px;border-radius:10px}
+}
+@media(max-width:820px){
+body{font-size:16px}
 .band{padding:44px 18px}
 .hero{padding-top:28px}
 .hero h1{font-size:36px}
@@ -285,6 +288,7 @@ footer .wrap{flex-direction:column}
 <li><a href="#schnittmuster">Schnittmuster</a></li>
 <li><a href="#videos">Videos</a></li>
 <li><a href="#workshops">Workshops</a></li>
+<li><a href="#newsletter">Newsletter</a></li>
 <li><a href="#fragen">Fragen</a></li>
 <li><a href="#kooperationen">Kooperationen</a></li>
 </ul>
@@ -396,6 +400,30 @@ footer .wrap{flex-direction:column}
 <h3>Mini-Workshops</h3>
 <p>Der Bereich für die Mini-Workshops ist gerade in Vorbereitung und bald exklusiv hier verfügbar. Den Start kündige ich auf Instagram an.</p>
 </div>
+</div>
+</div>
+</section>
+
+<section class="band advent" id="newsletter">
+<div class="wrap">
+<h2>Mein <span class="serif">Newsletter</span></h2>
+<div class="two">
+<div>
+<p class="lead" style="margin-top:0">Für alle, die mit mir nähen wollen. Ich schreibe nur, wenn es wirklich etwas Neues gibt, also keine Flut an Mails in deinem Postfach.</p>
+<ul class="nlvt">
+<li><strong>Extra Schnittmuster</strong>, die es nur für Newsletter-Leserinnen gibt</li>
+<li><strong>News zuerst:</strong> neue Schnittmuster und Angebote erfährst du vor allen anderen</li>
+<li><strong>Gemeinsame Näh-Challenges</strong> mit der Community</li>
+</ul>
+</div>
+<form id="nlg" novalidate>
+<label>Dein Vorname (optional)<input name="vorname" autocomplete="given-name"></label>
+<label>Deine E-Mail<input type="email" name="email" autocomplete="email" required></label>
+<p class="nlsmall">Nach dem Absenden bekommst du eine kurze Mail auf Englisch, in der du deine Anmeldung bestätigst. Abmelden kannst du dich jederzeit über den Link in jeder Mail. Mehr dazu in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
+<button class="btn b" type="submit" id="nlgsend" disabled>Zum Newsletter anmelden</button>
+<div id="nlgok" class="ok" hidden>Fast geschafft! Schau in dein Postfach (auch im Spam) und bestätige deine Anmeldung in der Mail auf Englisch („Confirmation email“).</div>
+<p id="nlgerr" class="nlerr" hidden>Das hat leider nicht geklappt. Bitte versuch es gleich noch einmal oder schreib mir an kontakt@gretalouisacreates.com.</p>
+</form>
 </div>
 </div>
 </section>
@@ -612,6 +640,11 @@ nlf.addEventListener('submit',async e=>{e.preventDefault();if(nls.disabled)retur
 const fd=new FormData();fd.append('fields[email]',nlf.email.value.trim());if(nlf.vorname.value.trim())fd.append('fields[name]',nlf.vorname.value.trim());nlf.querySelectorAll('input[name=g]:checked').forEach(x=>fd.append('groups[]',x.value));fd.append('ml-submit','1');fd.append('anticsrf','true');
 try{const res=await fetch(NL_URL,{method:'POST',body:fd});const j=await res.json().catch(()=>({}));if(!res.ok||j.success===false)throw 0;document.getElementById('nlform').hidden=true;document.getElementById('nlok').hidden=false}
 catch(_){document.getElementById('nlerr').hidden=false;nls.disabled=false}});
+// Allgemeine Newsletter-Anmeldung (ohne Schnittmuster-Gruppe)
+{const f=document.getElementById('nlg'),b=document.getElementById('nlgsend');const chk=()=>{b.disabled=!(f.email.value&&f.email.checkValidity())};f.addEventListener('input',chk);
+f.addEventListener('submit',async e=>{e.preventDefault();if(b.disabled)return;b.disabled=true;document.getElementById('nlgerr').hidden=true;
+const fd=new FormData();fd.append('fields[email]',f.email.value.trim());if(f.vorname.value.trim())fd.append('fields[name]',f.vorname.value.trim());fd.append('ml-submit','1');fd.append('anticsrf','true');
+try{const res=await fetch(NL_URL,{method:'POST',body:fd});const j=await res.json().catch(()=>({}));if(!res.ok||j.success===false)throw 0;f.reset();document.getElementById('nlgok').hidden=false}catch(_){document.getElementById('nlgerr').hidden=false;chk()}});}
 grid.addEventListener('click',e=>{const b=e.target.closest('button[data-n]');if(!b)return;if(NL){const pp=P.find(x=>x.n===b.dataset.n);if(pp.g){nlopen(pp,b);return}}last=b;const pp=P.find(x=>x.n===b.dataset.n);document.getElementById('dt').textContent=b.dataset.n;document.getElementById('dkw').textContent='„'+(pp.kw||'Muster')+'“';document.getElementById('dreel').href=pp.r;dlg.classList.add('open');dlg.querySelector('.x').focus()});
 dlg.querySelector('.x').addEventListener('click',close);
 dlg.addEventListener('click',e=>{if(e.target===dlg)close()});
