@@ -417,6 +417,7 @@ footer .wrap{flex-direction:column}
 </ul>
 </div>
 <form id="nlg" novalidate>
+<div id="nlgpause" class="ok" hidden>Die Newsletter-Anmeldung wird gerade eingerichtet und ist in Kürze da. Schau gern bald nochmal vorbei!</div>
 <label>Dein Vorname (optional)<input name="vorname" autocomplete="given-name"></label>
 <label>Deine E-Mail<input type="email" name="email" autocomplete="email" required></label>
 <p class="nlsmall">Nach dem Absenden bekommst du eine kurze Mail auf Englisch, in der du deine Anmeldung bestätigst. Abmelden kannst du dich jederzeit über den Link in jeder Mail. Mehr dazu in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
@@ -640,8 +641,9 @@ nlf.addEventListener('submit',async e=>{e.preventDefault();if(nls.disabled)retur
 const fd=new FormData();fd.append('fields[email]',nlf.email.value.trim());if(nlf.vorname.value.trim())fd.append('fields[name]',nlf.vorname.value.trim());nlf.querySelectorAll('input[name=g]:checked').forEach(x=>fd.append('groups[]',x.value));fd.append('ml-submit','1');fd.append('anticsrf','true');
 try{const res=await fetch(NL_URL,{method:'POST',body:fd});const j=await res.json().catch(()=>({}));if(!res.ok||j.success===false)throw 0;document.getElementById('nlform').hidden=true;document.getElementById('nlok').hidden=false}
 catch(_){document.getElementById('nlerr').hidden=false;nls.disabled=false}});
-// Allgemeine Newsletter-Anmeldung (ohne Schnittmuster-Gruppe)
-{const f=document.getElementById('nlg'),b=document.getElementById('nlgsend');const chk=()=>{b.disabled=!(f.email.value&&f.email.checkValidity())};f.addEventListener('input',chk);
+// Allgemeine Newsletter-Anmeldung (ohne Schnittmuster-Gruppe). NLGPAUSE=true sperrt sie mit Hinweis
+const NLGPAUSE=true;
+{const f=document.getElementById('nlg'),b=document.getElementById('nlgsend');if(NLGPAUSE){document.getElementById('nlgpause').hidden=false;[...f.elements].forEach(x=>x.disabled=true)}const chk=()=>{b.disabled=NLGPAUSE||!(f.email.value&&f.email.checkValidity())};f.addEventListener('input',chk);
 f.addEventListener('submit',async e=>{e.preventDefault();if(b.disabled)return;b.disabled=true;document.getElementById('nlgerr').hidden=true;
 const fd=new FormData();fd.append('fields[email]',f.email.value.trim());if(f.vorname.value.trim())fd.append('fields[name]',f.vorname.value.trim());fd.append('ml-submit','1');fd.append('anticsrf','true');
 try{const res=await fetch(NL_URL,{method:'POST',body:fd});const j=await res.json().catch(()=>({}));if(!res.ok||j.success===false)throw 0;f.reset();document.getElementById('nlgok').hidden=false}catch(_){document.getElementById('nlgerr').hidden=false;chk()}});}
