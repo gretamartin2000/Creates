@@ -642,7 +642,7 @@ const fd=new FormData();fd.append('fields[email]',nlf.email.value.trim());if(nlf
 try{const res=await fetch(NL_URL,{method:'POST',body:fd});const j=await res.json().catch(()=>({}));if(!res.ok||j.success===false)throw 0;document.getElementById('nlform').hidden=true;document.getElementById('nlok').hidden=false}
 catch(_){document.getElementById('nlerr').hidden=false;nls.disabled=false}});
 // Allgemeine Newsletter-Anmeldung (ohne Schnittmuster-Gruppe). NLGPAUSE=true sperrt sie mit Hinweis
-const NLGPAUSE=!location.search.includes('nltest');
+const NLGPAUSE=false;
 // Eigenes MailerLite-Formular "Newsletter" (nur Gruppe Newsletter-Abonnent:in). Nie das Formular "Website" ohne Gruppe nutzen: dann landen Anmeldungen in ALLEN Schnittmuster-Gruppen
 const NLG_URL='https://assets.mailerlite.com/jsonp/2848253/forms/207471475435767769/subscribe';
 {const f=document.getElementById('nlg'),b=document.getElementById('nlgsend');if(NLGPAUSE){document.getElementById('nlgpause').hidden=false;[...f.elements].forEach(x=>x.disabled=true)}const chk=()=>{b.disabled=NLGPAUSE||!(f.email.value&&f.email.checkValidity())};f.addEventListener('input',chk);
