@@ -643,12 +643,12 @@ try{const res=await fetch(NL_URL,{method:'POST',body:fd});const j=await res.json
 catch(_){document.getElementById('nlerr').hidden=false;nls.disabled=false}});
 // Allgemeine Newsletter-Anmeldung (ohne Schnittmuster-Gruppe). NLGPAUSE=true sperrt sie mit Hinweis
 const NLGPAUSE=!location.search.includes('nltest');
-// MailerLite-Gruppe Newsletter-Abonnent:in. Wichtig: ohne Gruppe steckt MailerLite Anmeldungen in ALLE Formular-Gruppen
-const NL_GROUP="207470702270350722";
+// Eigenes MailerLite-Formular "Newsletter" (nur Gruppe Newsletter-Abonnent:in). Nie das Formular "Website" ohne Gruppe nutzen: dann landen Anmeldungen in ALLEN Schnittmuster-Gruppen
+const NLG_URL='https://assets.mailerlite.com/jsonp/2848253/forms/207471475435767769/subscribe';
 {const f=document.getElementById('nlg'),b=document.getElementById('nlgsend');if(NLGPAUSE){document.getElementById('nlgpause').hidden=false;[...f.elements].forEach(x=>x.disabled=true)}const chk=()=>{b.disabled=NLGPAUSE||!(f.email.value&&f.email.checkValidity())};f.addEventListener('input',chk);
 f.addEventListener('submit',async e=>{e.preventDefault();if(b.disabled)return;b.disabled=true;document.getElementById('nlgerr').hidden=true;
-const fd=new FormData();fd.append('fields[email]',f.email.value.trim());if(f.vorname.value.trim())fd.append('fields[name]',f.vorname.value.trim());fd.append('groups[]',NL_GROUP);fd.append('ml-submit','1');fd.append('anticsrf','true');
-try{const res=await fetch(NL_URL,{method:'POST',body:fd});const j=await res.json().catch(()=>({}));if(!res.ok||j.success===false)throw 0;f.reset();document.getElementById('nlgok').hidden=false}catch(_){document.getElementById('nlgerr').hidden=false;chk()}});}
+const fd=new FormData();fd.append('fields[email]',f.email.value.trim());if(f.vorname.value.trim())fd.append('fields[name]',f.vorname.value.trim());fd.append('ml-submit','1');fd.append('anticsrf','true');
+try{const res=await fetch(NLG_URL,{method:'POST',body:fd});const j=await res.json().catch(()=>({}));if(!res.ok||j.success===false)throw 0;f.reset();document.getElementById('nlgok').hidden=false}catch(_){document.getElementById('nlgerr').hidden=false;chk()}});}
 grid.addEventListener('click',e=>{const b=e.target.closest('button[data-n]');if(!b)return;if(NL){const pp=P.find(x=>x.n===b.dataset.n);if(pp.g){nlopen(pp,b);return}}last=b;const pp=P.find(x=>x.n===b.dataset.n);document.getElementById('dt').textContent=b.dataset.n;document.getElementById('dkw').textContent='„'+(pp.kw||'Muster')+'“';document.getElementById('dreel').href=pp.r;dlg.classList.add('open');dlg.querySelector('.x').focus()});
 dlg.querySelector('.x').addEventListener('click',close);
 dlg.addEventListener('click',e=>{if(e.target===dlg)close()});
