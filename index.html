@@ -89,14 +89,18 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:16px;paddi
 
 /* videos */
 .vid{background:var(--paper)}
-.wslist{list-style:none;margin:34px 0 0;padding:0;display:grid;gap:28px;max-width:960px}
+.wslist{list-style:none;margin:34px 0 0;padding:0;display:grid;gap:16px;max-width:960px}
 .ws{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
 .ws video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#3b2e27}
 .ws .wt{padding:clamp(18px,3vw,28px)}
 .ws h3{font-size:clamp(20px,2.2vw,24px)}
 .ws p{margin:10px 0 0;color:var(--soft);max-width:65ch}
-.ws .wm{font-size:14px;margin:0 0 6px}
-.ws details{margin-top:14px}
+.wd{border:0}
+.wd>summary{align-items:center;gap:clamp(12px,2vw,20px);padding:clamp(12px,1.6vw,16px)}
+.wd>summary img{width:clamp(96px,18vw,160px);height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:10px;flex:none}
+.wd>summary>span{flex:1}.wd>summary h3+span{display:block;margin-top:6px;font-size:14px;font-weight:400;color:var(--soft)}
+.wd>summary::after{padding-right:6px}
+.wt details{margin-top:14px}.wt details:not([open]) summary::after{content:"+"}
 .ws details ul{margin:0;padding-left:20px;color:var(--soft)}
 
 /* banner + reels */
@@ -482,13 +486,14 @@ footer .wrap{flex-direction:column}
 <ol class="wslist">
 <!-- Weiterer Workshop: <li class="ws">…</li> kopieren, Video nach video/, Vorschaubild nach img/ -->
 <li class="ws">
+<details class="wd">
+<summary><img src="img/ws-reissverschluss.jpg" alt="" width="160" height="90" loading="lazy"><span><h3>Reißverschluss einnähen</h3><span>5 Minuten · ohne Ton, mit Text im Bild</span></span></summary>
 <video controls playsinline preload="none" width="960" height="540" poster="img/ws-reissverschluss.jpg" aria-label="Mini-Workshop: Reißverschluss einnähen"><source src="video/reissverschluss.mp4" type="video/mp4"></video>
 <div class="wt">
-<p class="wm">5 Minuten · ohne Ton, mit Text im Bild</p>
-<h3>Reißverschluss einnähen</h3>
-<p>In 9 Schritten nähst du einen Reißverschluss mit verdeckter Tasche ein, vom Aufbügeln des Vlieses bis zum fertigen Taschenbeutel. Halte das Video einfach an, wann immer du Zeit brauchst.</p>
+<p style="margin-top:0">In 9 Schritten nähst du einen Reißverschluss mit verdeckter Tasche ein, vom Aufbügeln des Vlieses bis zum fertigen Taschenbeutel. Halte das Video einfach an, wann immer du Zeit brauchst.</p>
 <details><summary>Das brauchst du</summary><ul><li>Hauptstoff</li><li>2 Taschenteile aus Futterstoff</li><li>Reißverschluss</li><li>Bügelvlies als Streifen</li><li>Auswaschbarer Stift und Lineal</li><li>Stecknadeln und spitze Schere</li><li>Nähmaschine, Reißverschlussfuß</li><li>Bügeleisen und Bügeltuch</li></ul></details>
 </div>
+</details>
 </li>
 </ol>
 </div>
@@ -638,6 +643,7 @@ const rupd=()=>{rp.disabled=rl.scrollLeft<4;rn.disabled=rl.scrollLeft+rl.clientW
 const rstep=d=>rl.scrollBy({left:d*rl.clientWidth*.85});
 rp.addEventListener('click',()=>rstep(-1));rn.addEventListener('click',()=>rstep(1));
 rl.addEventListener('scroll',rupd,{passive:true});addEventListener('resize',rupd);rupd();
+document.querySelectorAll('.wd').forEach(d=>d.addEventListener('toggle',()=>{if(!d.open)d.querySelector('video').pause()}));
 document.getElementById('faq').innerHTML=F.map(f=>`<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('');
 const dlg=document.getElementById('dlg');
 let last=null;
